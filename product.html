@@ -28,11 +28,28 @@
           <p id="p-code" class="product-sku-line"></p>
           <h1 id="p-name" class="product-title"></h1>
           <p id="p-craft" class="product-craft-subtitle"></p>
+          <div class="product-price-block">
+            <p id="p-price" class="product-price"></p>
+            <p id="p-price-note" class="product-price-note"></p>
+          </div>
           <p id="p-desc" class="product-summary"></p>
 
+          <div class="pdp-selector">
+            <div class="pdp-selector-row">
+              <span id="p-series-lbl" class="pdp-selector-label"></span>
+              <div id="p-series-pills" class="series-pills" role="group" aria-label="iPhone series"></div>
+            </div>
+            <div class="pdp-selector-row">
+              <span id="p-model-lbl" class="pdp-selector-label"></span>
+              <div id="p-model-pills" class="series-pills" role="group" aria-label="iPhone model"></div>
+            </div>
+          </div>
+
           <div class="product-action-stack">
-            <a id="p-inquire-btn" class="btn-dark" href="about.html#inquire"></a>
+            <button id="p-add-bag-btn" type="button" class="btn-dark"></button>
+            <div id="p-pay-badges"></div>
             <p id="p-fit-note" class="product-fit-note"></p>
+            <a id="p-inquire-link" class="link-quiet" style="justify-self:start; margin-top:4px;" href="about.html#inquire"></a>
           </div>
 
           <div class="accordion-list">
@@ -105,6 +122,22 @@
       var lightboxIdx = 0;
       var lightboxMacro = false;
       var lastLightboxTrigger = null;
+      var selectedSeries = S.brand.deviceSeries[1] || S.brand.deviceSeries[0];
+      var selectedVariant = 'pro';
+      var variantOptions = [
+        { key: 'std', label: { en: 'Standard', zh: '标准版' }, suffix: { en: '', zh: ' 标准版' } },
+        { key: 'pro', label: { en: 'Pro', zh: 'Pro' }, suffix: { en: ' Pro', zh: ' Pro' } },
+        { key: 'promax', label: { en: 'Pro Max', zh: 'Pro Max' }, suffix: { en: ' Pro Max', zh: ' Pro Max' } }
+      ];
+
+      function getSelectedModelLabel() {
+        for (var i = 0; i < variantOptions.length; i++) {
+          if (variantOptions[i].key === selectedVariant) {
+            return selectedSeries + S.t(variantOptions[i].suffix);
+          }
+        }
+        return selectedSeries + ' Pro';
+      }
 
       var copy = {
         crumbCollection: { en: 'Collection', zh: '全系列' },
@@ -116,11 +149,18 @@
         prevSlide: { en: 'Prev', zh: '上一张' },
         nextSlide: { en: 'Next', zh: '下一张' },
         archiveTag: { en: ' — Archive piece', zh: ' · 典藏样板' },
-        inquireBtn: { en: 'Inquire for device fit', zh: '询问机型适配' },
-        fitNote: {
-          en: 'Fit inquiries open for iPhone 16, 17, and 18 series. Showcase archive — no online checkout.',
-          zh: '可询 iPhone 16 / 17 / 18 系列。当前为展示站样板，暂不开放线上结账。'
+        priceNote: {
+          en: 'Illustrative USD pricing · Standard worldwide shipping $8 (complimentary over $100)',
+          zh: '美元参考定价 · 全球直邮 $8（满 $100 免邮），结账时按地区核算税费'
         },
+        seriesLbl: { en: 'iPhone Series', zh: '选择 iPhone 系列' },
+        modelLbl: { en: 'Model', zh: '选择具体型号' },
+        addBagPrefix: { en: 'Add to Bag — ', zh: '加入购物袋 — ' },
+        fitNote: {
+          en: 'US DDP duties-included option & international tracked delivery. Encrypted checkout via Shopify Payments & PayPal upon launch.',
+          zh: '支持美国 DDP 包税方案与全球可追踪直邮；正式上线后由 Shopify Payments 与 PayPal 提供加密结算。'
+        },
+        inquireLink: { en: 'Custom fit or wholesale inquiry', zh: '其他机型确认或买手店合作' },
         accSurface: { en: 'Textile & surface', zh: '面料与表面工艺' },
         accMaking: { en: 'Five-step making', zh: '五步手工制壳工序' },
         accFit: { en: 'Device fit', zh: '适配机型说明' },
@@ -209,10 +249,34 @@
         document.getElementById('p-code').textContent = p.code + S.t(copy.archiveTag);
         document.getElementById('p-name').textContent = pName;
         document.getElementById('p-craft').textContent = pCraft;
+        document.getElementById('p-price').textContent = S.formatPrice(p.priceUsd);
+        document.getElementById('p-price-note').textContent = S.t(copy.priceNote);
         document.getElementById('p-desc').textContent = S.t(p.description);
-        document.getElementById('p-inquire-btn').textContent = S.t(copy.inquireBtn);
-        document.getElementById('p-inquire-btn').href = 'about.html?sku=' + p.slug + '#inquire';
+        document.getElementById('p-series-lbl').textContent = S.t(copy.seriesLbl);
+        document.getElementById('p-model-lbl').textContent = S.t(copy.modelLbl);
+        document.getElementById('p-series-pills').innerHTML = S.brand.deviceSeries
+          .map(function (ser) {
+            return (
+              '<button type="button" class="series-pill' + (ser === selectedSeries ? ' is-active' : '') + '" data-pdp-series="' + S.escapeHtml(ser) + '">' +
+              S.escapeHtml(ser) +
+              '</button>'
+            );
+          })
+          .join('');
+        document.getElementById('p-model-pills').innerHTML = variantOptions
+          .map(function (v) {
+            return (
+              '<button type="button" class="series-pill' + (v.key === selectedVariant ? ' is-active' : '') + '" data-pdp-variant="' + v.key + '">' +
+              S.escapeHtml(S.t(v.label)) +
+              '</button>'
+            );
+          })
+          .join('');
+        document.getElementById('p-add-bag-btn').textContent = S.t(copy.addBagPrefix) + S.formatPrice(p.priceUsd, true);
+        document.getElementById('p-pay-badges').innerHTML = S.renderPaymentBadges('light');
         document.getElementById('p-fit-note').textContent = S.t(copy.fitNote);
+        document.getElementById('p-inquire-link').textContent = S.t(copy.inquireLink);
+        document.getElementById('p-inquire-link').href = 'about.html?sku=' + p.slug + '#inquire';
 
         document.getElementById('acc-title-surface').textContent = S.t(copy.accSurface);
         document.getElementById('acc-title-making').textContent = S.t(copy.accMaking);
@@ -328,11 +392,36 @@
               '  <p class="piece-craft">' +
               S.escapeHtml(S.t(item.craftLabel)) +
               '</p>' +
+              '  <p class="piece-price">' +
+              S.escapeHtml(S.formatPrice(item.priceUsd)) +
+              '</p>' +
               '</a>'
             );
           })
           .join('');
       }
+
+      document.getElementById('p-series-pills').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-pdp-series]');
+        if (!btn) return;
+        selectedSeries = btn.getAttribute('data-pdp-series');
+        document.querySelectorAll('[data-pdp-series]').forEach(function (el) {
+          el.classList.toggle('is-active', el === btn);
+        });
+      });
+
+      document.getElementById('p-model-pills').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-pdp-variant]');
+        if (!btn) return;
+        selectedVariant = btn.getAttribute('data-pdp-variant');
+        document.querySelectorAll('[data-pdp-variant]').forEach(function (el) {
+          el.classList.toggle('is-active', el === btn);
+        });
+      });
+
+      document.getElementById('p-add-bag-btn').addEventListener('click', function () {
+        S.addToBag(p.slug, getSelectedModelLabel(), 1);
+      });
 
       streamEl.addEventListener('scroll', function () {
         var first = streamEl.querySelector('.product-figure');

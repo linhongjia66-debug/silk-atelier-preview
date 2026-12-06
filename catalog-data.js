@@ -8,6 +8,7 @@
                      "en":  "Ink Floral",
                      "zh":  "墨韵暗花"
                  },
+        "priceUsd":  58,
         "craftGroup":  "xiangyunsha",
         "craftGroupLabel":  {
                                 "en":  "Xiangyunsha Silk",
@@ -62,6 +63,7 @@
                      "en":  "Umber Texture",
                      "zh":  "赭棕肌理"
                  },
+        "priceUsd":  58,
         "craftGroup":  "xiangyunsha",
         "craftGroupLabel":  {
                                 "en":  "Xiangyunsha Silk",
@@ -116,6 +118,7 @@
                      "en":  "Silver Lattice",
                      "zh":  "银灰菱褶"
                  },
+        "priceUsd":  68,
         "craftGroup":  "pleated",
         "craftGroupLabel":  {
                                 "en":  "Sculptural Pleats",
@@ -170,6 +173,7 @@
                      "en":  "Indigo Botanical",
                      "zh":  "靛蓝珠绣"
                  },
+        "priceUsd":  78,
         "craftGroup":  "xiangyunsha",
         "craftGroupLabel":  {
                                 "en":  "Xiangyunsha Silk",
@@ -224,6 +228,7 @@
                      "en":  "Cinnabar Motif",
                      "zh":  "朱砂织锦"
                  },
+        "priceUsd":  72,
         "craftGroup":  "brocade",
         "craftGroupLabel":  {
                                 "en":  "Shu Brocade",

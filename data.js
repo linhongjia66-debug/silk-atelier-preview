@@ -63,11 +63,24 @@
     deviceSeries: ['iPhone 16', 'iPhone 17', 'iPhone 18']
   };
 
+  var commerce = {
+    currency: 'USD',
+    freeShippingThreshold: 100,
+    standardShippingUsd: 8,
+    paymentMethods: ['Apple Pay', 'Shop Pay', 'Visa', 'Mastercard', 'Amex', 'PayPal']
+  };
+
+  var BAG_STORAGE_KEY = 'sericavow_bag_v1';
+  var bagOpen = false;
+  var checkoutOpen = false;
+  var selectedPayRail = 'shopify_payments';
+
   var fallbackProducts = [
     {
       slug: 'sac-01',
       code: 'SAC-01',
       name: { en: 'Ink Floral', zh: '墨韵暗花' },
+      priceUsd: 58,
       craftGroup: 'xiangyunsha',
       craftGroupLabel: { en: 'Xiangyunsha Silk', zh: '香云纱' },
       craftLabel: { en: 'Xiangyunsha silk', zh: '香云纱（莨绸）' },
@@ -266,14 +279,64 @@
       quickIndex: { en: 'Featured samples', zh: '精选款式直达' },
       viewAllChip: { en: 'All', zh: '全部' },
       drawerNote: {
-        en: 'Showcase archive — iPhone 16, 17 & 18 fit inquiries open. No online checkout.',
-        zh: '当前为展示站样板 — 开放 iPhone 16 / 17 / 18 机型适配询问，暂不开放线上结算。'
-      }
+        en: 'Worldwide shipping · Complimentary over $100 · Shopify Payments & PayPal preview.',
+        zh: '支持全球直邮 · 满 $100 免邮 · 预览版含购物袋与 Shopify / PayPal 收款演示。'
+      },
+      bag: { en: 'Bag', zh: '购物袋' }
+    },
+    commerce: {
+      bagTitle: { en: 'Shopping Bag', zh: '购物袋' },
+      bagEmpty: { en: 'Your shopping bag is currently empty.', zh: '您的购物袋目前为空。' },
+      bagEmptyCta: { en: 'Explore collection', zh: '浏览全系列' },
+      freeUnlocked: {
+        en: 'Complimentary worldwide shipping unlocked',
+        zh: '已享全球免邮礼遇'
+      },
+      freeRemainingPrefix: { en: 'Add ', zh: '再加 ' },
+      freeRemainingSuffix: {
+        en: ' more for complimentary worldwide shipping',
+        zh: ' 即可享全球免邮'
+      },
+      subtotal: { en: 'Subtotal', zh: '商品小计' },
+      shipping: { en: 'Estimated shipping', zh: '预估全球运费' },
+      shippingFree: { en: 'Complimentary', zh: '免邮' },
+      total: { en: 'Estimated total', zh: '预估合计' },
+      checkoutBtn: { en: 'Proceed to Checkout', zh: '前往结账' },
+      remove: { en: 'Remove', zh: '移除' },
+      bagFootNote: {
+        en: 'Illustrative USD pricing · US DDP & international taxes calculated at Shopify checkout.',
+        zh: '参考美元定价 · 运费与美国 DDP/国际税费于 Shopify 结账页按收货地核算。'
+      },
+      checkoutTitle: { en: 'Checkout & Payment Preview', zh: '结账与支付渠道预览' },
+      checkoutNotice: {
+        en: 'Preview mode — no charge will be made. Once migrated to Shopify with our confirmed corporate account, this flow connects directly to encrypted Shopify Payments & PayPal checkout.',
+        zh: '当前为结账演示模式，不会发生任何真实扣款。迁入 Shopify 正式站并完成主体收款审核后，此处将直接跳转加密结账并启用真实收款。'
+      },
+      orderSummary: { en: 'Order summary', zh: '订单明细' },
+      paymentMethodsTitle: { en: 'Planned international payment methods', zh: '拟接入的国际主流支付方式' },
+      railShopifyTitle: { en: 'Cards & Express Wallets (Shopify Payments)', zh: '国际信用卡与快捷钱包（Shopify Payments）' },
+      railShopifyDesc: {
+        en: 'Visa, Mastercard, American Express, Apple Pay & Shop Pay — low processing fee via HK corporate entity.',
+        zh: '直连 Visa、Mastercard、Amex、Apple Pay 与 Shop Pay（香港主体官方通道，支持一键快捷付款）。'
+      },
+      railPaypalTitle: { en: 'PayPal Express Checkout', zh: 'PayPal 国际钱包' },
+      railPaypalDesc: {
+        en: 'Widely trusted by US & EU buyers with buyer protection and multi-currency settlement.',
+        zh: '欧美买家高信任度钱包通道，与信用卡收单互补提升结账转化率。'
+      },
+      shippingPreviewTitle: { en: 'Shipping & duties', zh: '国际物流与税费说明' },
+      shippingPreviewDesc: {
+        en: 'Standard tracked delivery $8 USD (complimentary over $100 USD). US DDP duties-included option & EU HS-code compliant shipping configured in Shopify.',
+        zh: '全球可追踪直邮 $8 USD（满 $100 USD 免邮）；正式站于 Shopify 后台配置美国 DDP 包税方案及欧盟 HS 编码合规清关。'
+      },
+      copyOrderBtn: { en: 'Copy order summary', zh: '复制订单摘要' },
+      copiedOrderOk: { en: 'Order summary copied', zh: '已复制订单摘要' },
+      continueBtn: { en: 'Continue browsing', zh: '继续浏览' }
     },
     footer: {
       copy: {
-        en: 'Garment-grade Xiangyunsha silk, double-weft Shu brocade, and sculptural hand pleating tailored onto protective phone shells. Showcase edition — no online checkout.',
-        zh: '将香云纱、双纬蜀锦与手工立体压褶等高定成衣面料，延展至随身手机配饰。当前为展示站样板，不开放线上交易。'
+        en: 'Garment-grade Xiangyunsha silk, double-weft Shu brocade, and sculptural hand pleating tailored onto protective phone shells. Pre-launch storefront preview with USD reference pricing.',
+        zh: '将香云纱、双纬蜀锦与手工立体压褶等高定成衣面料，延展至随身手机配饰。海外独立站预演版，正式上线由 Shopify 提供全球结算与履约支持。'
       },
       colArchive: { en: 'Archive', zh: '款式档案' },
       allSamples: { en: 'Full catalog', zh: '浏览全部款式' },
@@ -283,12 +346,12 @@
       linkFit: { en: 'Device fit inquiry', zh: '机型适配询问' },
       linkTrade: { en: 'Studio & wholesale inquiries', zh: '买手店与批量合作' },
       bottomLeft: {
-        en: 'Sericavow — Showcase archive for iPhone 16, 17 & 18 fit review.',
-        zh: 'Sericavow — 展示站样板，支持 iPhone 16 / 17 / 18 机型适配确认。'
+        en: 'Sericavow — Pre-launch storefront preview · Worldwide shipping & Shopify checkout ready.',
+        zh: 'Sericavow — 海外独立站预演版 · 支持全球直邮与国际主流支付方式预览。'
       },
       bottomRight: {
         en: 'Private studio fit inquiries — prepare summary on Atelier page',
-        zh: '展示站样板 · 可于「关于与适配」页生成适配询问单'
+        zh: '定制与买手合作可于「关于与适配」页生成询问单'
       }
     }
   };
@@ -387,6 +450,7 @@
         slug: tpl.base, // links cleanly to an existing sample dossier in preview mode
         code: codeStr,
         name: { en: tpl.nameEn + ' · Study ' + num, zh: tpl.nameZh + ' · 样板' + num },
+        priceUsd: baseObj.priceUsd || 68,
         craftGroup: tpl.group,
         craftGroupLabel: { en: tpl.groupEn, zh: tpl.groupZh },
         craftLabel: { en: tpl.craftEn + ' (Layout preview)', zh: tpl.craftZh + '（扩品预览）' },
@@ -414,6 +478,380 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function formatPrice(usd, shortMode) {
+    var n = Number(usd || 0);
+    var formatted = n % 1 === 0 ? String(n) : n.toFixed(2);
+    return shortMode ? '$' + formatted : '$' + formatted + ' USD';
+  }
+
+  function renderPaymentBadges(theme) {
+    var cls = theme === 'dark' ? 'payment-badges is-dark' : 'payment-badges';
+    return (
+      '<div class="' + cls + '" aria-label="Supported payment methods">' +
+      commerce.paymentMethods
+        .map(function (m) {
+          return '<span class="pay-badge">' + escapeHtml(m) + '</span>';
+        })
+        .join('') +
+      '</div>'
+    );
+  }
+
+  function getBag() {
+    try {
+      var raw = global.localStorage.getItem(BAG_STORAGE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveBag(items) {
+    try {
+      global.localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(items));
+    } catch (e) {}
+  }
+
+  function getBagCount() {
+    var items = getBag();
+    var count = 0;
+    for (var i = 0; i < items.length; i++) {
+      count += Math.max(1, Number(items[i].qty || 1));
+    }
+    return count;
+  }
+
+  function getBagTotals() {
+    var items = getBag();
+    var count = 0;
+    var subtotal = 0;
+    for (var i = 0; i < items.length; i++) {
+      var p = getProduct(items[i].slug);
+      var q = Math.max(1, Number(items[i].qty || 1));
+      count += q;
+      subtotal += Number(p.priceUsd || 68) * q;
+    }
+    var isFree = subtotal >= commerce.freeShippingThreshold || count === 0;
+    var shipping = count === 0 || isFree ? 0 : commerce.standardShippingUsd;
+    var remaining = Math.max(0, commerce.freeShippingThreshold - subtotal);
+    return {
+      count: count,
+      subtotal: subtotal,
+      shipping: shipping,
+      total: subtotal + shipping,
+      isFreeShipping: isFree,
+      remainingForFree: remaining
+    };
+  }
+
+  function syncBodyScrollLock() {
+    var mobDrawer = global.document.getElementById('mobile-drawer');
+    var mobOpen = !!(mobDrawer && !mobDrawer.hidden);
+    global.document.body.style.overflow = (mobOpen || bagOpen || checkoutOpen) ? 'hidden' : '';
+  }
+
+  function updateHeaderBagCounters() {
+    var count = getBagCount();
+    global.document.querySelectorAll('[data-bag-count]').forEach(function (el) {
+      el.textContent = String(count);
+    });
+  }
+
+  function ensureCommerceHost() {
+    var host = global.document.getElementById('commerce-overlay-host');
+    if (!host) {
+      host = global.document.createElement('div');
+      host.id = 'commerce-overlay-host';
+      global.document.body.appendChild(host);
+    }
+    return host;
+  }
+
+  function buildOrderSummaryText() {
+    var items = getBag();
+    var totals = getBagTotals();
+    var isZh = currentLang === 'zh';
+    var lines = [isZh ? 'Sericavow — 订单预览摘要' : 'Sericavow — Order Preview Summary'];
+    items.forEach(function (it) {
+      var p = getProduct(it.slug);
+      var linePrice = Number(p.priceUsd || 68) * it.qty;
+      lines.push(
+        '- ' + p.code + ' ' + t(p.name) + ' (' + it.model + ') x ' + it.qty + ' — ' + formatPrice(linePrice)
+      );
+    });
+    lines.push((isZh ? '预估运费：' : 'Estimated shipping: ') + (totals.shipping === 0 ? t(ui.commerce.shippingFree) : formatPrice(totals.shipping)));
+    lines.push((isZh ? '预估合计：' : 'Estimated total: ') + formatPrice(totals.total));
+    lines.push((isZh ? '拟选支付通道：' : 'Preferred payment rail: ') + (selectedPayRail === 'paypal' ? 'PayPal Express' : 'Shopify Payments (Cards / Apple Pay / Shop Pay)'));
+    return lines.join('\n');
+  }
+
+  function renderCommerceOverlays() {
+    var host = ensureCommerceHost();
+    var items = getBag();
+    var totals = getBagTotals();
+    var pct = Math.min(100, Math.round((totals.subtotal / commerce.freeShippingThreshold) * 100));
+
+    var progressText = totals.isFreeShipping && totals.count > 0
+      ? t(ui.commerce.freeUnlocked)
+      : t(ui.commerce.freeRemainingPrefix) + formatPrice(totals.remainingForFree, true) + t(ui.commerce.freeRemainingSuffix);
+
+    var bagBodyHtml = '';
+    if (items.length === 0) {
+      bagBodyHtml =
+        '<div class="bag-empty">' +
+        '  <p class="lede" style="margin-inline:auto;">' + escapeHtml(t(ui.commerce.bagEmpty)) + '</p>' +
+        '  <div style="margin-top:22px;"><a class="btn-outline-dark" href="collection.html">' + escapeHtml(t(ui.commerce.bagEmptyCta)) + '</a></div>' +
+        '</div>';
+    } else {
+      bagBodyHtml =
+        '<div class="bag-items">' +
+        items.map(function (it, idx) {
+          var p = getProduct(it.slug);
+          var unit = Number(p.priceUsd || 68);
+          return (
+            '<div class="bag-item">' +
+            '  <a class="bag-thumb" href="product.html?sku=' + p.slug + '">' +
+            '    <img src="' + p.studioImg + '" alt="' + escapeHtml(t(p.altStudio)) + '" />' +
+            '  </a>' +
+            '  <div class="bag-item-info">' +
+            '    <div class="bag-item-head">' +
+            '      <a class="bag-item-name" href="product.html?sku=' + p.slug + '">' + escapeHtml(t(p.name)) + '</a>' +
+            '      <span class="bag-item-price">' + escapeHtml(formatPrice(unit * it.qty, true)) + '</span>' +
+            '    </div>' +
+            '    <p class="bag-item-meta">' + escapeHtml(p.code + ' · ' + it.model) + '</p>' +
+            '    <div class="bag-item-actions">' +
+            '      <div class="qty-stepper">' +
+            '        <button type="button" data-bag-dec="' + idx + '" aria-label="Decrease quantity">−</button>' +
+            '        <span>' + it.qty + '</span>' +
+            '        <button type="button" data-bag-inc="' + idx + '" aria-label="Increase quantity">+</button>' +
+            '      </div>' +
+            '      <button type="button" class="bag-remove-btn" data-bag-remove="' + idx + '">' + escapeHtml(t(ui.commerce.remove)) + '</button>' +
+            '    </div>' +
+            '  </div>' +
+            '</div>'
+          );
+        }).join('') +
+        '</div>';
+    }
+
+    var bagFooterHtml = items.length === 0 ? '' : (
+      '<div class="bag-foot">' +
+      '  <div class="bag-summary-row"><span>' + escapeHtml(t(ui.commerce.subtotal)) + '</span><span>' + escapeHtml(formatPrice(totals.subtotal)) + '</span></div>' +
+      '  <div class="bag-summary-row"><span>' + escapeHtml(t(ui.commerce.shipping)) + '</span><span>' + escapeHtml(totals.shipping === 0 ? t(ui.commerce.shippingFree) : formatPrice(totals.shipping)) + '</span></div>' +
+      '  <div class="bag-summary-row is-total"><span>' + escapeHtml(t(ui.commerce.total)) + '</span><span>' + escapeHtml(formatPrice(totals.total)) + '</span></div>' +
+      '  <button type="button" id="bag-checkout-btn" class="btn-dark" style="width:100%; margin-top:16px;">' + escapeHtml(t(ui.commerce.checkoutBtn)) + '</button>' +
+      '  <div style="margin-top:14px;">' + renderPaymentBadges('light') + '</div>' +
+      '  <p class="bag-foot-note">' + escapeHtml(t(ui.commerce.bagFootNote)) + '</p>' +
+      '</div>'
+    );
+
+    var checkoutItemsHtml = items.map(function (it) {
+      var p = getProduct(it.slug);
+      var lineTotal = Number(p.priceUsd || 68) * it.qty;
+      return (
+        '<div class="checkout-line">' +
+        '  <span>' + escapeHtml(t(p.name) + ' · ' + it.model + ' × ' + it.qty) + '</span>' +
+        '  <strong>' + escapeHtml(formatPrice(lineTotal)) + '</strong>' +
+        '</div>'
+      );
+    }).join('');
+
+    host.innerHTML =
+      '<div id="bag-drawer" class="bag-backdrop"' + (bagOpen ? '' : ' hidden') + '>' +
+      '  <aside class="bag-panel" role="dialog" aria-modal="true" aria-label="Shopping Bag">' +
+      '    <div class="bag-head">' +
+      '      <h2 class="bag-title">' + escapeHtml(t(ui.commerce.bagTitle)) + ' <span>(' + totals.count + ')</span></h2>' +
+      '      <button type="button" class="bag-close-btn" data-close-bag>' + escapeHtml(t(ui.nav.close)) + '</button>' +
+      '    </div>' +
+      '    <div class="bag-shipping-bar">' +
+      '      <p class="bag-shipping-text">' + escapeHtml(progressText) + '</p>' +
+      '      <div class="bag-progress-track"><span style="width:' + pct + '%;"></span></div>' +
+      '    </div>' +
+      '    <div class="bag-scroll">' + bagBodyHtml + '</div>' +
+      bagFooterHtml +
+      '  </aside>' +
+      '</div>' +
+      '<div id="checkout-modal" class="checkout-backdrop"' + (checkoutOpen ? '' : ' hidden') + '>' +
+      '  <div class="checkout-card" role="dialog" aria-modal="true" aria-label="Checkout Preview">' +
+      '    <div class="checkout-head">' +
+      '      <div>' +
+      '        <p class="checkout-kicker">SERICAVOW · SHOPIFY CHECKOUT</p>' +
+      '        <h2 class="sub-title">' + escapeHtml(t(ui.commerce.checkoutTitle)) + '</h2>' +
+      '      </div>' +
+      '      <button type="button" class="bag-close-btn" data-close-checkout>' + escapeHtml(t(ui.nav.close)) + '</button>' +
+      '    </div>' +
+      '    <div class="checkout-notice">' + escapeHtml(t(ui.commerce.checkoutNotice)) + '</div>' +
+      '    <div class="checkout-section">' +
+      '      <p class="checkout-label">' + escapeHtml(t(ui.commerce.orderSummary)) + '</p>' +
+      checkoutItemsHtml +
+      '      <div class="checkout-line is-muted"><span>' + escapeHtml(t(ui.commerce.shipping)) + '</span><span>' + escapeHtml(totals.shipping === 0 ? t(ui.commerce.shippingFree) : formatPrice(totals.shipping)) + '</span></div>' +
+      '      <div class="checkout-line is-total"><span>' + escapeHtml(t(ui.commerce.total)) + '</span><strong>' + escapeHtml(formatPrice(totals.total)) + '</strong></div>' +
+      '    </div>' +
+      '    <div class="checkout-section">' +
+      '      <p class="checkout-label">' + escapeHtml(t(ui.commerce.paymentMethodsTitle)) + '</p>' +
+      '      <div class="pay-rail-grid">' +
+      '        <button type="button" class="pay-rail-option' + (selectedPayRail === 'shopify_payments' ? ' is-selected' : '') + '" data-pay-rail="shopify_payments">' +
+      '          <strong>' + escapeHtml(t(ui.commerce.railShopifyTitle)) + '</strong>' +
+      '          <span>' + escapeHtml(t(ui.commerce.railShopifyDesc)) + '</span>' +
+      '        </button>' +
+      '        <button type="button" class="pay-rail-option' + (selectedPayRail === 'paypal' ? ' is-selected' : '') + '" data-pay-rail="paypal">' +
+      '          <strong>' + escapeHtml(t(ui.commerce.railPaypalTitle)) + '</strong>' +
+      '          <span>' + escapeHtml(t(ui.commerce.railPaypalDesc)) + '</span>' +
+      '        </button>' +
+      '      </div>' +
+      '      <div style="margin-top:12px;">' + renderPaymentBadges('light') + '</div>' +
+      '    </div>' +
+      '    <div class="checkout-section">' +
+      '      <p class="checkout-label">' + escapeHtml(t(ui.commerce.shippingPreviewTitle)) + '</p>' +
+      '      <p class="checkout-ship-desc">' + escapeHtml(t(ui.commerce.shippingPreviewDesc)) + '</p>' +
+      '    </div>' +
+      '    <div class="checkout-actions">' +
+      '      <button type="button" id="checkout-copy-btn" class="btn-dark">' + escapeHtml(t(ui.commerce.copyOrderBtn)) + '</button>' +
+      '      <button type="button" class="btn-outline-dark" data-close-checkout>' + escapeHtml(t(ui.commerce.continueBtn)) + '</button>' +
+      '      <span id="checkout-copy-status" class="meta-note" aria-live="polite"></span>' +
+      '    </div>' +
+      '  </div>' +
+      '</div>';
+
+    var bagBackdrop = host.querySelector('#bag-drawer');
+    if (bagBackdrop) {
+      bagBackdrop.addEventListener('click', function (e) {
+        if (e.target === bagBackdrop) closeBag();
+      });
+    }
+    host.querySelectorAll('[data-close-bag]').forEach(function (btn) {
+      btn.addEventListener('click', closeBag);
+    });
+    host.querySelectorAll('[data-bag-dec]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        updateBagQty(Number(btn.getAttribute('data-bag-dec')), -1);
+      });
+    });
+    host.querySelectorAll('[data-bag-inc]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        updateBagQty(Number(btn.getAttribute('data-bag-inc')), 1);
+      });
+    });
+    host.querySelectorAll('[data-bag-remove]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        removeFromBag(Number(btn.getAttribute('data-bag-remove')));
+      });
+    });
+    var checkoutTrigger = host.querySelector('#bag-checkout-btn');
+    if (checkoutTrigger) {
+      checkoutTrigger.addEventListener('click', openCheckoutPreview);
+    }
+
+    var chkBackdrop = host.querySelector('#checkout-modal');
+    if (chkBackdrop) {
+      chkBackdrop.addEventListener('click', function (e) {
+        if (e.target === chkBackdrop) closeCheckoutPreview();
+      });
+    }
+    host.querySelectorAll('[data-close-checkout]').forEach(function (btn) {
+      btn.addEventListener('click', closeCheckoutPreview);
+    });
+    host.querySelectorAll('[data-pay-rail]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectedPayRail = btn.getAttribute('data-pay-rail');
+        renderCommerceOverlays();
+      });
+    });
+    var copyOrderBtn = host.querySelector('#checkout-copy-btn');
+    var copyOrderStatus = host.querySelector('#checkout-copy-status');
+    if (copyOrderBtn) {
+      copyOrderBtn.addEventListener('click', function () {
+        var text = buildOrderSummaryText();
+        var done = function () {
+          if (copyOrderStatus) copyOrderStatus.textContent = t(ui.commerce.copiedOrderOk);
+        };
+        if (global.navigator && global.navigator.clipboard && global.navigator.clipboard.writeText) {
+          global.navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = global.document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          global.document.body.appendChild(ta);
+          ta.select();
+          try { global.document.execCommand('copy'); done(); } catch (err) {}
+          global.document.body.removeChild(ta);
+        }
+      });
+    }
+
+    updateHeaderBagCounters();
+    syncBodyScrollLock();
+  }
+
+  function addToBag(slug, model, qty) {
+    var items = getBag();
+    var m = model || 'iPhone 17 Pro';
+    var q = Math.max(1, Number(qty || 1));
+    var found = false;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].slug === slug && items[i].model === m) {
+        items[i].qty = Number(items[i].qty || 1) + q;
+        found = true;
+        break;
+      }
+    }
+    if (!found) {
+      items.push({ slug: slug, model: m, qty: q });
+    }
+    saveBag(items);
+    bagOpen = true;
+    checkoutOpen = false;
+    renderCommerceOverlays();
+  }
+
+  function updateBagQty(index, delta) {
+    var items = getBag();
+    if (!items[index]) return;
+    items[index].qty = Number(items[index].qty || 1) + delta;
+    if (items[index].qty <= 0) {
+      items.splice(index, 1);
+    }
+    saveBag(items);
+    renderCommerceOverlays();
+  }
+
+  function removeFromBag(index) {
+    var items = getBag();
+    if (!items[index]) return;
+    items.splice(index, 1);
+    saveBag(items);
+    renderCommerceOverlays();
+  }
+
+  function openBag() {
+    bagOpen = true;
+    checkoutOpen = false;
+    renderCommerceOverlays();
+  }
+
+  function closeBag() {
+    bagOpen = false;
+    renderCommerceOverlays();
+  }
+
+  function openCheckoutPreview() {
+    if (getBagCount() === 0) return;
+    bagOpen = false;
+    checkoutOpen = true;
+    renderCommerceOverlays();
+  }
+
+  function closeCheckoutPreview() {
+    checkoutOpen = false;
+    renderCommerceOverlays();
   }
 
   function renderHeader(activePage, variant) {
@@ -472,6 +910,16 @@
       '  <button type="button" class="lang-opt' + (currentLang === 'zh' ? ' is-active' : '') + '" data-set-lang="zh">中文</button>' +
       '</div>';
 
+    var bagCount = getBagCount();
+    var bagBtnHtml =
+      '<button type="button" class="header-bag-btn" data-open-bag aria-label="' + escapeHtml(t(ui.nav.bag)) + '">' +
+      '  <svg class="bag-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
+      '    <path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" />' +
+      '  </svg>' +
+      '  <span class="bag-label">' + escapeHtml(t(ui.nav.bag)) + '</span>' +
+      '  <span class="bag-count-pill">(<span data-bag-count>' + bagCount + '</span>)</span>' +
+      '</button>';
+
     var html =
       '<header class="site-header ' +
       mode +
@@ -486,11 +934,7 @@
       '    <a class="brand-wordmark" href="index.html">Sericavow</a>' +
       '    <div class="header-actions">' +
       langSwitchHtml +
-      '      <a class="nav-link header-inquire-link' +
-      (activePage === 'inquire' ? ' is-active' : '') +
-      '" href="about.html#inquire">' +
-      escapeHtml(t(ui.nav.inquire)) +
-      '</a>' +
+      bagBtnHtml +
       '    </div>' +
       '  </div>' +
       '</header>' +
@@ -547,6 +991,12 @@
         });
       });
 
+      host.querySelectorAll('[data-open-bag]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openBag();
+        });
+      });
+
       var openBtn = host.querySelector('.menu-toggle');
       var drawer = global.document.getElementById('mobile-drawer');
       var closeBtn = host.querySelector('.drawer-close');
@@ -555,7 +1005,7 @@
         if (!drawer || !openBtn) return;
         drawer.hidden = !state;
         openBtn.setAttribute('aria-expanded', state ? 'true' : 'false');
-        global.document.body.style.overflow = state ? 'hidden' : '';
+        syncBodyScrollLock();
       }
 
       if (openBtn) {
@@ -578,7 +1028,12 @@
         global.document.removeEventListener('keydown', global.__silkEscHandler);
       }
       global.__silkEscHandler = function (e) {
-        if (e.key === 'Escape' && drawer && !drawer.hidden) {
+        if (e.key !== 'Escape') return;
+        if (checkoutOpen) {
+          closeCheckoutPreview();
+        } else if (bagOpen) {
+          closeBag();
+        } else if (drawer && !drawer.hidden) {
           setOpen(false);
           if (openBtn) openBtn.focus();
         }
@@ -588,6 +1043,7 @@
       if (wasDrawerOpen) {
         setOpen(true);
       }
+      renderCommerceOverlays();
     }
   }
 
@@ -639,9 +1095,7 @@
       '    <span>' +
       escapeHtml(t(ui.footer.bottomLeft)) +
       '</span>' +
-      '    <span>' +
-      escapeHtml(t(ui.footer.bottomRight)) +
-      '</span>' +
+      renderPaymentBadges('dark') +
       '  </div>' +
       '</footer>';
 
@@ -651,6 +1105,7 @@
 
   global.SILK_ATELIER = {
     brand: brand,
+    commerce: commerce,
     products: products,
     crafts: crafts,
     makingSteps: makingSteps,
@@ -666,6 +1121,16 @@
     getRelatedProducts: getRelatedProducts,
     getProductsByCraft: getProductsByCraft,
     getDemoProducts: getDemoProducts,
+    formatPrice: formatPrice,
+    renderPaymentBadges: renderPaymentBadges,
+    getBag: getBag,
+    getBagCount: getBagCount,
+    getBagTotals: getBagTotals,
+    addToBag: addToBag,
+    openBag: openBag,
+    closeBag: closeBag,
+    openCheckoutPreview: openCheckoutPreview,
+    closeCheckoutPreview: closeCheckoutPreview,
     escapeHtml: escapeHtml,
     renderHeader: renderHeader,
     renderFooter: renderFooter

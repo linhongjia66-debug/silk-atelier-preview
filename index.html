@@ -75,8 +75,8 @@
           <p id="fit-band-sub" class="lede" style="margin-top: 8px;"></p>
         </div>
         <div style="display:flex; gap:16px; flex-wrap:wrap;">
-          <a id="fit-band-primary" class="btn-dark" href="about.html#inquire"></a>
-          <a id="fit-band-secondary" class="btn-outline-dark" href="craft.html"></a>
+          <a id="fit-band-primary" class="btn-dark" href="collection.html"></a>
+          <a id="fit-band-secondary" class="btn-outline-dark" href="about.html#inquire"></a>
         </div>
       </div>
     </section>
@@ -164,15 +164,15 @@
         },
         theatreLink: { en: 'Three textile disciplines', zh: '三大织造工艺' },
         fitTitle: {
-          en: 'Fit inquiries open for iPhone 16, 17, and 18 series',
-          zh: '现开放 iPhone 16 / 17 / 18 系列适配询问'
+          en: 'Worldwide delivery for iPhone 16, 17, and 18 series',
+          zh: '支持 iPhone 16 / 17 / 18 系列与全球直邮'
         },
         fitSub: {
-          en: 'Showcase archive only — confirm your exact device model and sample code with the textile team.',
-          zh: '当前为展示站样板——填写款式编号与具体机型，即可生成适配确认单。'
+          en: 'Standard global shipping $8 USD — complimentary over $100 USD. Custom fit or boutique inquiries welcome.',
+          zh: '全球可追踪直邮 $8 USD，满 $100 USD 享免邮礼遇；如需其他型号确认或买手店合作，随时联系团队。'
         },
-        fitBtn1: { en: 'Inquire for fit', zh: '询问机型适配' },
-        fitBtn2: { en: 'Explore the craft', zh: '了解制壳工艺' }
+        fitBtn1: { en: 'Shop full collection', zh: '选购全系列' },
+        fitBtn2: { en: 'Custom fit & atelier', zh: '定制适配与联系' }
       };
 
       var macroCards = [
@@ -362,6 +362,9 @@
               '  </div>' +
               '  <p class="piece-craft">' +
               S.escapeHtml(S.t(p.craftLabel)) +
+              '</p>' +
+              '  <p class="piece-price">' +
+              S.escapeHtml(S.formatPrice(p.priceUsd)) +
               '</p>' +
               '</a>'
             );

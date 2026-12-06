@@ -267,7 +267,8 @@
             '    <p class="single-showcase-code">' + S.escapeHtml(single.code) + '</p>' +
             '    <h2 class="section-title">' + S.escapeHtml(S.t(single.name)) + '</h2>' +
             '    <p class="piece-craft" style="margin-top:12px;">' + S.escapeHtml(S.t(single.craftLabel)) + '</p>' +
-            '    <p class="lede" style="margin-top:18px;">' + S.escapeHtml(S.t(single.description)) + '</p>' +
+            '    <p class="piece-price" style="margin-top:10px; font-size:1.05rem;">' + S.escapeHtml(S.formatPrice(single.priceUsd)) + '</p>' +
+            '    <p class="lede" style="margin-top:16px;">' + S.escapeHtml(S.t(single.description)) + '</p>' +
             '    <div style="margin-top:28px;">' +
             '      <a class="btn-dark" href="product.html?sku=' + single.slug + '">' + S.escapeHtml(S.t(copy.inspectBtn)) + '</a>' +
             '    </div>' +
@@ -288,6 +289,7 @@
                 '    <span class="piece-code">' + S.escapeHtml(p.code) + '</span>' +
                 '  </div>' +
                 '  <p class="piece-craft">' + S.escapeHtml(S.t(p.craftLabel)) + '</p>' +
+                '  <p class="piece-price">' + S.escapeHtml(S.formatPrice(p.priceUsd)) + '</p>' +
                 '</a>'
               );
             })
