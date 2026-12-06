@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Silk Atelier — Garment-Crafted Phone Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="site-header-host"></div>
+
+  <main>
+    <section class="cinema-hero" aria-label="Featured styling campaign">
+      <img id="cinema-hero-img-a" class="hero-bg" src="assets/sac-wardrobe-cinnabar.jpg" alt="" />
+      <img id="cinema-hero-img-b" class="hero-bg is-hidden" src="" alt="" />
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <div>
+          <h1 id="hero-title" class="hero-title"></h1>
+          <p id="hero-sub" class="hero-sub"></p>
+          <div class="hero-actions">
+            <a id="hero-primary-btn" class="btn-cinema" href="#editorial"></a>
+            <a id="hero-piece-link" class="link-gold" href="product.html?sku=sac-05"></a>
+          </div>
+        </div>
+        <div id="hero-film-switch" class="hero-film-switch" role="group" aria-label="Switch campaign look"></div>
+      </div>
+    </section>
+
+    <section id="editorial" class="section-space" aria-labelledby="editorial-heading">
+      <div class="wrap">
+        <div class="editorial-statement">
+          <h2 id="editorial-heading" class="section-title"></h2>
+          <p id="editorial-sub" class="lede"></p>
+        </div>
+
+        <div id="textile-proof" class="proof-grid"></div>
+
+        <div id="wardrobe-duet" class="wardrobe-duet"></div>
+      </div>
+    </section>
+
+    <section id="collection" class="section-space" style="background: var(--warm-stone); border-top: 1px solid var(--rule-light);" aria-labelledby="archive-heading">
+      <div class="wrap">
+        <div class="spread-header">
+          <div>
+            <h2 id="archive-heading" class="section-title"></h2>
+            <p id="archive-sub" class="lede" style="margin-top: 10px;"></p>
+          </div>
+          <a id="archive-all-link" class="link-quiet" href="collection.html"></a>
+        </div>
+
+        <div id="archive-strip" class="archive-strip"></div>
+      </div>
+    </section>
+
+    <section id="textiles" class="theatre-section" aria-labelledby="theatre-heading">
+      <div class="wrap">
+        <div class="spread-header" style="margin-bottom: clamp(32px, 4.5vw, 56px);">
+          <h2 id="theatre-heading" class="theatre-quote" style="margin-bottom: 0;"></h2>
+          <a id="theatre-craft-link" class="link-gold" href="craft.html"></a>
+        </div>
+
+        <div id="macro-triptych" class="macro-triptych"></div>
+      </div>
+    </section>
+
+    <section class="section-space-tight" style="background: var(--white); border-top: 1px solid var(--rule-light);">
+      <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;">
+        <div>
+          <h2 id="fit-band-title" class="sub-title"></h2>
+          <p id="fit-band-sub" class="lede" style="margin-top: 8px;"></p>
+        </div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+          <a id="fit-band-primary" class="btn-dark" href="about.html#inquire"></a>
+          <a id="fit-band-secondary" class="btn-outline-dark" href="craft.html"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="catalog-data.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      var S = window.SILK_ATELIER;
+      var activeLookIdx = 0;
+      var activeHeroLayer = 'a';
+      var lookSwitchSeq = 0;
+
+      // 后台预加载全部 3 套首屏大片，避免切换闪白
+      S.heroLooks.forEach(function (look) {
+        var pre = new Image();
+        pre.src = look.image;
+      });
+
+      var copy = {
+        pageTitle: {
+          en: 'Silk Atelier — Garment-Crafted Phone Accessories',
+          zh: 'Silk Atelier — 高级成衣面料手机配饰'
+        },
+        heroTitle: {
+          en: 'Garment textiles, worn in the hand.',
+          zh: '成衣织物，入掌随行。'
+        },
+        heroSub: {
+          en: 'Xiangyunsha silk, double-weft Shu brocade, and hand-pressed sculptural pleating—cut from apparel cloth and tailored to daily carry.',
+          zh: '取香云纱、双纬蜀锦与手工立体压褶入壳，把高定成衣的面料质感，延续为掌间日常。'
+        },
+        heroCta: { en: 'Discover the story', zh: '阅览穿搭故事' },
+        viewPrefix: { en: 'View ', zh: '赏鉴 · ' },
+        editorialTitle: {
+          en: 'Born in an apparel textile studio, not a hardware catalog.',
+          zh: '源于专业成衣面料团队，而非流水线数码配件。'
+        },
+        editorialSub: {
+          en: 'Every case begins as genuine garment cloth—paired with tailored outerwear silhouettes before you ever look at a single detail.',
+          zh: '每一只手机壳都源自真实的成衣面料；在放大审视织纹之前，它先是你日常着装里的那一块随身织物。'
+        },
+        proofPoints: [
+          {
+            num: '01',
+            title: { en: 'Real apparel cloth, not printed plastic', zh: '真实成衣织物，而非塑料印花' },
+            desc: {
+              en: 'Xiangyunsha silk, Shu brocade, and hand-pleated textile laminated directly to structure—touch the actual weave rather than flat digital ink.',
+              zh: '香云纱、蜀锦与立体压褶均直接取自成衣面料覆壳，掌心所触是真实丝线肌理，而非光滑油墨转印。'
+            }
+          },
+          {
+            num: '02',
+            title: { en: 'Dimensional weave, pleats & stitched sequins', zh: '立体织纹、压褶与实线微珠片' },
+            desc: {
+              en: 'Double-weft threads, crisp 3D pleats, and stitched micro-sequins respond subtly to shifting daylight instead of imitating depth with foil.',
+              zh: '双纬折光、三维褶脊与实线定绣微珠片随自然光角度流转生辉，拒绝平面金粉或伪立体贴纸。'
+            }
+          },
+          {
+            num: '03',
+            title: { en: 'Unique bolt cut & hand-finished edges', zh: '整匹独幅裁切与手工修边' },
+            desc: {
+              en: 'Each shell captures a slightly different cut of the cloth bolt, finished by hand around every rim, camera bezel, and lined interior.',
+              zh: '每只壳面截取自整匹织物的不同花位，天然独一无二；边角、镜头框与内衬均经人工修整装配。'
+            }
+          }
+        ],
+        stylingTag: { en: 'Styling illustration', zh: '成衣穿搭示意' },
+        archiveTitle: { en: 'Selected archive', zh: '精选织物样板' },
+        archiveSub: {
+          en: S.products.length + ' garment-textile studies presented equally—select any piece to inspect full views and device fit.',
+          zh: S.products.length + ' 款成衣织物样板平等陈列，不分主次；点击任一款式，可品鉴细节与机型适配。'
+        },
+        archiveAll: {
+          en: 'Full catalog (' + S.products.length + ')',
+          zh: '浏览完整目录（' + S.products.length + ' 款）'
+        },
+        theatreTitle: {
+          en: 'Real cloth bonded to structure. Never a flat printed illusion.',
+          zh: '真织物入壳，而非平面印花拟态。'
+        },
+        theatreLink: { en: 'Three textile disciplines', zh: '三大织造工艺' },
+        fitTitle: {
+          en: 'Fit inquiries open for iPhone 16, 17, and 18 series',
+          zh: '现开放 iPhone 16 / 17 / 18 系列适配询问'
+        },
+        fitSub: {
+          en: 'Showcase archive only — confirm your exact device model and sample code with the textile team.',
+          zh: '当前为展示站样板——填写款式编号与具体机型，即可生成适配确认单。'
+        },
+        fitBtn1: { en: 'Inquire for fit', zh: '询问机型适配' },
+        fitBtn2: { en: 'Explore the craft', zh: '了解制壳工艺' }
+      };
+
+      var macroCards = [
+        {
+          sku: 'sac-04',
+          img: 'assets/sac-04-studio-1280.jpg',
+          alt: {
+            en: 'Macro studio detail of micro-sequin embroidery on Xiangyunsha silk',
+            zh: '香云纱与微珠片绣细节特写'
+          },
+          title: { en: 'Xiangyunsha & Micro-Sequin', zh: '香云纱与微珠片绣' },
+          desc: {
+            en: 'Matte sun-cured silk across SAC-01 & SAC-02, elevated with stitched tonal sequins on SAC-04.',
+            zh: '天然晒染的莨绸哑光肌理贯穿 SAC-01 与 SAC-02；SAC-04 更叠入同色手工微珠片绣。'
+          }
+        },
+        {
+          sku: 'sac-05',
+          img: 'assets/sac-05-studio-1280.jpg',
+          alt: {
+            en: 'Macro studio detail of double-weft Shu brocade threads',
+            zh: '蜀锦经纬双线织造细节特写'
+          },
+          title: { en: 'Double-Weft Shu Brocade', zh: '蜀锦经纬双线织' },
+          desc: {
+            en: 'Intersecting cinnabar and pale gold threads in SAC-05 that shift tone as light moves across the case.',
+            zh: 'SAC-05 以朱砂与浅金丝线双纬交织，随光线流转呈现不同角度的光影变化。'
+          }
+        },
+        {
+          sku: 'sac-03',
+          img: 'assets/sac-03-studio-1280.jpg',
+          alt: {
+            en: 'Macro studio detail of three-dimensional hand-pressed diamond pleats',
+            zh: '手工立体压褶菱格细节特写'
+          },
+          title: { en: 'Sculptural Hand Pleating', zh: '手工立体压褶' },
+          desc: {
+            en: 'Crisp architectural ridges in SAC-03 formed in depth so light and touch catch every fold.',
+            zh: 'SAC-03 以手工压褶塑出三维菱格折脊，明暗分明，掌间触感立现。'
+          }
+        }
+      ];
+
+      function renderWardrobeDuet() {
+        var duetHost = document.getElementById('wardrobe-duet');
+        if (!duetHost) return;
+        var others = S.heroLooks.filter(function (_, idx) {
+          return idx !== activeLookIdx;
+        });
+        duetHost.innerHTML = others
+          .map(function (look) {
+            return (
+              '<a class="piece-card lookbook-card" href="product.html?sku=' +
+              look.sku +
+              '">' +
+              '  <div class="piece-media">' +
+              '    <img src="' +
+              look.image +
+              '" alt="' +
+              S.escapeHtml(S.t(look.alt)) +
+              '" loading="lazy" />' +
+              '  </div>' +
+              '  <div class="piece-info">' +
+              '    <h3 class="piece-title">' +
+              S.escapeHtml(S.t(look.outfit)) +
+              '</h3>' +
+              '    <span class="piece-code">' +
+              S.escapeHtml(look.code) +
+              '</span>' +
+              '  </div>' +
+              '  <p class="piece-craft">' +
+              S.escapeHtml(S.t(look.title) + ' · ' + S.t(look.material)) +
+              '</p>' +
+              '  <p class="lookbook-note">' +
+              S.escapeHtml(S.t(copy.stylingTag)) +
+              '</p>' +
+              '</a>'
+            );
+          })
+          .join('');
+      }
+
+      function applyHeroLook(idx) {
+        activeLookIdx = idx;
+        var look = S.heroLooks[idx];
+        if (!look) return;
+        var imgA = document.getElementById('cinema-hero-img-a');
+        var imgB = document.getElementById('cinema-hero-img-b');
+        var currentImg = activeHeroLayer === 'a' ? imgA : imgB;
+        var nextImg = activeHeroLayer === 'a' ? imgB : imgA;
+        var nextLayer = activeHeroLayer === 'a' ? 'b' : 'a';
+        var heroLink = document.getElementById('hero-piece-link');
+
+        if (currentImg.getAttribute('src') === look.image) {
+          currentImg.alt = S.t(look.alt);
+        } else {
+          var seq = ++lookSwitchSeq;
+          var swap = function () {
+            if (seq !== lookSwitchSeq) return;
+            nextImg.classList.remove('is-hidden');
+            currentImg.classList.add('is-hidden');
+            activeHeroLayer = nextLayer;
+          };
+          nextImg.onload = swap;
+          nextImg.src = look.image;
+          nextImg.alt = S.t(look.alt);
+          if (nextImg.complete) {
+            swap();
+          }
+        }
+
+        heroLink.href = 'product.html?sku=' + look.sku;
+        heroLink.textContent = S.t(copy.viewPrefix) + S.t(look.title);
+        document.querySelectorAll('.film-btn').forEach(function (b) {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-look')) === idx);
+        });
+        renderWardrobeDuet();
+      }
+
+      function renderPage() {
+        S.renderHeader('index', 'overlay');
+        S.renderFooter();
+
+        document.title = S.t(copy.pageTitle);
+        document.getElementById('hero-title').textContent = S.t(copy.heroTitle);
+        document.getElementById('hero-sub').textContent = S.t(copy.heroSub);
+        document.getElementById('hero-primary-btn').textContent = S.t(copy.heroCta);
+
+        var switcher = document.getElementById('hero-film-switch');
+        switcher.innerHTML = S.heroLooks
+          .map(function (look, idx) {
+            return (
+              '<button type="button" class="film-btn' +
+              (idx === activeLookIdx ? ' is-active' : '') +
+              '" data-look="' +
+              idx +
+              '">' +
+              S.escapeHtml(S.t(look.label)) +
+              '</button>'
+            );
+          })
+          .join('');
+        applyHeroLook(activeLookIdx);
+
+        document.getElementById('editorial-heading').textContent = S.t(copy.editorialTitle);
+        document.getElementById('editorial-sub').textContent = S.t(copy.editorialSub);
+
+        document.getElementById('textile-proof').innerHTML = copy.proofPoints
+          .map(function (pt) {
+            return (
+              '<article class="proof-item">' +
+              '  <p class="proof-num">' + pt.num + '</p>' +
+              '  <h3 class="proof-title">' + S.escapeHtml(S.t(pt.title)) + '</h3>' +
+              '  <p class="proof-desc">' + S.escapeHtml(S.t(pt.desc)) + '</p>' +
+              '</article>'
+            );
+          })
+          .join('');
+
+        renderWardrobeDuet();
+
+        document.getElementById('archive-heading').textContent = S.t(copy.archiveTitle);
+        document.getElementById('archive-sub').textContent = S.t(copy.archiveSub);
+        document.getElementById('archive-all-link').textContent = S.t(copy.archiveAll);
+
+        document.getElementById('archive-strip').innerHTML = S.getFeaturedProducts(5)
+          .map(function (p) {
+            return (
+              '<a class="piece-card strip-card" href="product.html?sku=' +
+              p.slug +
+              '">' +
+              '  <div class="piece-media" style="background: var(--white);">' +
+              '    <img src="' +
+              p.studioImg +
+              '" alt="' +
+              S.escapeHtml(S.t(p.altStudio)) +
+              '" loading="lazy" />' +
+              '  </div>' +
+              '  <div class="piece-info">' +
+              '    <h3 class="piece-title">' +
+              S.escapeHtml(S.t(p.name)) +
+              '</h3>' +
+              '    <span class="piece-code">' +
+              S.escapeHtml(p.code) +
+              '</span>' +
+              '  </div>' +
+              '  <p class="piece-craft">' +
+              S.escapeHtml(S.t(p.craftLabel)) +
+              '</p>' +
+              '</a>'
+            );
+          })
+          .join('');
+
+        document.getElementById('theatre-heading').textContent = S.t(copy.theatreTitle);
+        document.getElementById('theatre-craft-link').textContent = S.t(copy.theatreLink);
+
+        document.getElementById('macro-triptych').innerHTML = macroCards
+          .map(function (m) {
+            return (
+              '<a class="macro-box" href="product.html?sku=' +
+              m.sku +
+              '">' +
+              '  <div class="macro-frame">' +
+              '    <img src="' +
+              m.img +
+              '" alt="' +
+              S.escapeHtml(S.t(m.alt)) +
+              '" loading="lazy" />' +
+              '  </div>' +
+              '  <h3 class="macro-title">' +
+              S.escapeHtml(S.t(m.title)) +
+              '</h3>' +
+              '  <p class="macro-copy">' +
+              S.escapeHtml(S.t(m.desc)) +
+              '</p>' +
+              '</a>'
+            );
+          })
+          .join('');
+
+        document.getElementById('fit-band-title').textContent = S.t(copy.fitTitle);
+        document.getElementById('fit-band-sub').textContent = S.t(copy.fitSub);
+        document.getElementById('fit-band-primary').textContent = S.t(copy.fitBtn1);
+        document.getElementById('fit-band-secondary').textContent = S.t(copy.fitBtn2);
+      }
+
+      document.getElementById('hero-film-switch').addEventListener('click', function (e) {
+        var btn = e.target.closest('.film-btn');
+        if (btn) applyHeroLook(Number(btn.getAttribute('data-look')));
+      });
+
+      S.onLangChange(renderPage);
+      renderPage();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atelier &amp; Fit Inquiry — Silk Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="site-header-host"></div>
+
+  <main>
+    <section class="dark-banner">
+      <div class="wrap">
+        <p id="ab-kicker" class="kicker"></p>
+        <h1 id="ab-title" class="display-title"></h1>
+        <p id="ab-sub" class="lede"></p>
+      </div>
+    </section>
+
+    <section class="section-space">
+      <div class="wrap about-grid">
+        <div>
+          <h2 id="ab-origin-title" class="section-title"></h2>
+          <p id="ab-origin-copy" class="lede" style="margin-top: 16px;"></p>
+
+          <div id="boundary-list" class="boundary-list"></div>
+        </div>
+
+        <div id="inquire" class="inquire-box">
+          <h2 id="inq-title" class="section-title"></h2>
+          <p id="inq-sub" class="lede" style="margin-top: 10px;"></p>
+
+          <form id="inquiry-form" class="form-grid" onsubmit="return false;">
+            <div class="field">
+              <label id="lbl-sku" for="f-sku"></label>
+              <select id="f-sku"></select>
+            </div>
+
+            <div class="field">
+              <label id="lbl-series"></label>
+              <div id="f-series" class="series-pills" role="group" aria-label="iPhone series"></div>
+            </div>
+
+            <div class="field">
+              <label id="lbl-model" for="f-model"></label>
+              <input id="f-model" type="text" />
+              <div id="f-model-chips" class="series-pills model-chips" role="group" aria-label="Quick sub-model options"></div>
+            </div>
+
+            <div class="field">
+              <label id="lbl-note" for="f-note"></label>
+              <textarea id="f-note" rows="2"></textarea>
+            </div>
+
+            <div>
+              <p id="lbl-preview" class="meta-note" style="margin: 0 0 8px;"></p>
+              <pre id="summary-preview" class="summary-preview"></pre>
+            </div>
+
+            <div class="form-actions">
+              <button id="copy-btn" type="button" class="btn-dark"></button>
+              <a id="mailto-btn" class="btn-outline-dark" href="#"></a>
+              <span id="copy-status" class="meta-note" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="trade" class="trade-band section-space-tight">
+      <div class="wrap">
+        <h2 id="trade-title" class="sub-title"></h2>
+        <p id="trade-copy" class="lede" style="margin-top: 10px;"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="catalog-data.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      var S = window.SILK_ATELIER;
+      var params = new URLSearchParams(window.location.search);
+      var reqSku = (params.get('sku') || '').toLowerCase();
+      var selectedSku = S.products.some(function (p) { return p.slug === reqSku; }) ? reqSku : S.products[0].slug;
+      var selectedSeries = S.brand.deviceSeries[1] || S.brand.deviceSeries[0];
+
+      var copy = {
+        pageTitle: { en: 'Atelier & Fit Inquiry — Silk Atelier', zh: '关于与适配询问 — Silk Atelier' },
+        kicker: { en: 'Textile studio origin', zh: '品牌源起' },
+        title: { en: 'Atelier & device fit', zh: '成衣面料团队与适配咨询' },
+        sub: {
+          en: 'Silk Atelier brings specialty garment textiles—Xiangyunsha silk, double-weft Shu brocade, and hand-pressed sculptural pleats—into everyday handheld objects.',
+          zh: '将香云纱、双纬蜀锦与手工立体压褶等高级成衣特种面料，延展为每日握持的随身配饰。'
+        },
+        originTitle: { en: 'Born in a garment textile team', zh: '源自专业成衣特种面料团队' },
+        originCopy: {
+          en: 'Developed by a specialty apparel textile team focused on post-processing weaves and surface textures, each case treats the phone as part of daily tailoring rather than disposable electronics hardware.',
+          zh: '项目出自长期深耕女装后工艺与特种面料研发的专业成衣团队。我们不把手机壳视为冷冰冰的电子耗材，而视作每日着装之外的最后一块织物细节。'
+        },
+        boundaries: [
+          {
+            k: { en: 'Stage', zh: '站点定位' },
+            v: {
+              en: 'Showcase archive only — no live checkout, no cart, and no published price list yet.',
+              zh: '当前为展示站样板——仅呈现面料工艺与款式，不设购物车与线上支付。'
+            }
+          },
+          {
+            k: { en: 'Materials', zh: '五款面料' },
+            v: {
+              en: 'Xiangyunsha silk (SAC-01, SAC-02), micro-sequin Xiangyunsha (SAC-04), double-weft Shu brocade (SAC-05), and hand-pressed pleats (SAC-03).',
+              zh: '香云纱（SAC-01 / 02）、香云纱微珠片绣（SAC-04）、双纬蜀锦（SAC-05）及手工立体压褶工艺（SAC-03）。'
+            }
+          },
+          {
+            k: { en: 'Device scope', zh: '适配范围' },
+            v: {
+              en: 'Inquiries open across iPhone 16, 17, and 18 series; exact sub-model fit is confirmed on request.',
+              zh: '现开放 iPhone 16 / 17 / 18 系列适配询问，具体子型号按询单逐一核实。'
+            }
+          },
+          {
+            k: { en: 'Contact', zh: '联系与询问' },
+            v: {
+              en: 'Prepare and copy your inquiry summary on the right, or open an email draft directly to confirm device fit.',
+              zh: '请在右侧生成并复制适配询问单，或直接唤起邮件草稿确认具体机型（正式品牌邮箱上线后同步更新）。'
+            }
+          }
+        ],
+        inqTitle: { en: 'Device fit inquiry', zh: '机型适配询问' },
+        inqSub: {
+          en: 'Select a textile sample and your iPhone series to prepare a clean inquiry message.',
+          zh: '选择心仪的织物样板与您的 iPhone 系列，即时生成适配询问摘要。'
+        },
+        lblSku: { en: 'Textile sample', zh: '选择织物款式' },
+        lblSeries: { en: 'iPhone series', zh: 'iPhone 系列' },
+        lblModel: { en: 'Exact model (optional)', zh: '具体子型号（选填）' },
+        phModel: { en: 'e.g. iPhone 17 Pro, iPhone 16 Pro Max', zh: '例如：iPhone 17 Pro / iPhone 16 Pro Max' },
+        lblNote: { en: 'Notes or questions (optional)', zh: '补充说明或疑问（选填）' },
+        phNote: {
+          en: 'e.g. Camera cutout preference, MagSafe question, or textile close-up request',
+          zh: '例如：镜头框样式、磁吸兼容性或面料细节确认'
+        },
+        lblPreview: { en: 'Prepared inquiry summary', zh: '已生成询问摘要' },
+        copyBtn: { en: 'Copy inquiry summary', zh: '复制询问摘要' },
+        mailtoBtn: { en: 'Open email draft', zh: '唤起邮件草稿' },
+        copiedOk: { en: 'Copied to clipboard', zh: '已复制到剪贴板' },
+        copiedFail: { en: 'Please copy manually from the box above', zh: '请直接从上方文本框手动复制' },
+        tradeTitle: { en: 'Studio & wholesale inquiries', zh: '买手店合作与批量咨询' },
+        tradeCopy: {
+          en: 'For boutique stockists, editorial pulls, or custom textile development inquiries, write with your sample code and estimated volume to the studio contact once finalized.',
+          zh: '如为买手集合店陈列、杂志造型借样或特定织物开发合作，可附款式编号与预计数量联系团队（正式渠道完善中）。'
+        }
+      };
+
+      var skuSelect = document.getElementById('f-sku');
+      var seriesHost = document.getElementById('f-series');
+      var modelInput = document.getElementById('f-model');
+      var noteInput = document.getElementById('f-note');
+      var preview = document.getElementById('summary-preview');
+      var modelChipsHost = document.getElementById('f-model-chips');
+      var modelVariants = [
+        { key: 'std', label: { en: 'Standard', zh: '标准版' }, suffix: { en: '', zh: ' 标准版' } },
+        { key: 'pro', label: { en: 'Pro', zh: 'Pro' }, suffix: { en: ' Pro', zh: ' Pro' } },
+        { key: 'promax', label: { en: 'Pro Max', zh: 'Pro Max' }, suffix: { en: ' Pro Max', zh: ' Pro Max' } }
+      ];
+      var selectedVariantKey = '';
+
+      function formatVariantModel(series, key) {
+        for (var i = 0; i < modelVariants.length; i++) {
+          if (modelVariants[i].key === key) {
+            return series + S.t(modelVariants[i].suffix);
+          }
+        }
+        return '';
+      }
+
+      function renderModelChips() {
+        modelChipsHost.innerHTML = modelVariants
+          .map(function (v) {
+            return (
+              '<button type="button" class="model-chip' +
+              (selectedVariantKey === v.key ? ' is-active' : '') +
+              '" data-variant="' +
+              v.key +
+              '">' +
+              S.escapeHtml(S.t(v.label)) +
+              '</button>'
+            );
+          })
+          .join('');
+      }
+
+      var copyBtn = document.getElementById('copy-btn');
+      var mailtoBtn = document.getElementById('mailto-btn');
+      var copyStatus = document.getElementById('copy-status');
+
+      function buildSummary() {
+        var p = S.getProduct(selectedSku);
+        var isZh = S.getLang() === 'zh';
+        var lines = isZh
+          ? [
+              'Silk Atelier — 机型适配询问',
+              '意向款式：' + p.code + ' ' + S.t(p.name) + '（' + S.t(p.craftLabel) + '）',
+              '手机系列：' + selectedSeries,
+              '具体型号：' + (modelInput.value.trim() || '待确认')
+            ]
+          : [
+              'Silk Atelier — Device Fit Inquiry',
+              'Sample: ' + p.code + ' ' + S.t(p.name) + ' (' + S.t(p.craftLabel) + ')',
+              'Series: ' + selectedSeries,
+              'Exact model: ' + (modelInput.value.trim() || 'To be confirmed')
+            ];
+        if (noteInput.value.trim()) {
+          lines.push((isZh ? '备注说明：' : 'Notes: ') + noteInput.value.trim());
+        }
+        var text = lines.join('\n');
+        preview.textContent = text;
+        mailtoBtn.href =
+          'mailto:' +
+          encodeURIComponent(S.brand.email) +
+          '?subject=' +
+          encodeURIComponent((isZh ? 'Silk Atelier 适配询问 — ' : 'Silk Atelier Fit Inquiry — ') + p.code + ' ' + S.t(p.name)) +
+          '&body=' +
+          encodeURIComponent(text);
+        return text;
+      }
+
+      function renderPage() {
+        S.renderHeader('about', 'solid');
+        S.renderFooter();
+
+        document.title = S.t(copy.pageTitle);
+        document.getElementById('ab-kicker').textContent = S.t(copy.kicker);
+        document.getElementById('ab-title').textContent = S.t(copy.title);
+        document.getElementById('ab-sub').textContent = S.t(copy.sub);
+        document.getElementById('ab-origin-title').textContent = S.t(copy.originTitle);
+        document.getElementById('ab-origin-copy').textContent = S.t(copy.originCopy);
+
+        document.getElementById('boundary-list').innerHTML = copy.boundaries
+          .map(function (b) {
+            return (
+              '<div class="boundary-row">' +
+              '  <strong>' +
+              S.escapeHtml(S.t(b.k)) +
+              '</strong>' +
+              '  <span>' +
+              S.escapeHtml(S.t(b.v)) +
+              '</span>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        document.getElementById('inq-title').textContent = S.t(copy.inqTitle);
+        document.getElementById('inq-sub').textContent = S.t(copy.inqSub);
+        document.getElementById('lbl-sku').textContent = S.t(copy.lblSku);
+        document.getElementById('lbl-series').textContent = S.t(copy.lblSeries);
+        document.getElementById('lbl-model').textContent = S.t(copy.lblModel);
+        modelInput.placeholder = S.t(copy.phModel);
+        document.getElementById('lbl-note').textContent = S.t(copy.lblNote);
+        noteInput.placeholder = S.t(copy.phNote);
+        document.getElementById('lbl-preview').textContent = S.t(copy.lblPreview);
+        copyBtn.textContent = S.t(copy.copyBtn);
+        mailtoBtn.textContent = S.t(copy.mailtoBtn);
+        copyStatus.textContent = '';
+
+        skuSelect.innerHTML = S.products
+          .map(function (p) {
+            return (
+              '<option value="' +
+              p.slug +
+              '">' +
+              S.escapeHtml(p.code + ' — ' + S.t(p.name) + ' (' + S.t(p.craftLabel) + ')') +
+              '</option>'
+            );
+          })
+          .join('');
+        skuSelect.value = selectedSku;
+
+        seriesHost.innerHTML = S.brand.deviceSeries
+          .map(function (s) {
+            return (
+              '<button type="button" class="series-pill' +
+              (s === selectedSeries ? ' is-active' : '') +
+              '" data-series="' +
+              S.escapeHtml(s) +
+              '">' +
+              S.escapeHtml(s) +
+              '</button>'
+            );
+          })
+          .join('');
+
+        document.getElementById('trade-title').textContent = S.t(copy.tradeTitle);
+        document.getElementById('trade-copy').textContent = S.t(copy.tradeCopy);
+
+        if (selectedVariantKey) {
+          modelInput.value = formatVariantModel(selectedSeries, selectedVariantKey);
+        }
+        renderModelChips();
+        buildSummary();
+      }
+
+      seriesHost.addEventListener('click', function (e) {
+        var btn = e.target.closest('.series-pill');
+        if (!btn) return;
+        selectedSeries = btn.getAttribute('data-series');
+        seriesHost.querySelectorAll('.series-pill').forEach(function (el) {
+          el.classList.toggle('is-active', el === btn);
+        });
+        if (selectedVariantKey) {
+          modelInput.value = formatVariantModel(selectedSeries, selectedVariantKey);
+        }
+        buildSummary();
+      });
+
+      modelChipsHost.addEventListener('click', function (e) {
+        var chip = e.target.closest('.model-chip');
+        if (!chip) return;
+        var key = chip.getAttribute('data-variant');
+        selectedVariantKey = selectedVariantKey === key ? '' : key;
+        modelInput.value = selectedVariantKey ? formatVariantModel(selectedSeries, selectedVariantKey) : '';
+        renderModelChips();
+        buildSummary();
+      });
+
+      skuSelect.addEventListener('change', function () {
+        selectedSku = skuSelect.value;
+        buildSummary();
+      });
+      modelInput.addEventListener('input', function () {
+        selectedVariantKey = '';
+        renderModelChips();
+        buildSummary();
+      });
+      noteInput.addEventListener('input', buildSummary);
+
+      copyBtn.addEventListener('click', function () {
+        var text = buildSummary();
+        function ok() {
+          copyStatus.textContent = S.t(copy.copiedOk);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            ok();
+          } catch (err) {
+            copyStatus.textContent = S.t(copy.copiedFail);
+          }
+          document.body.removeChild(ta);
+        }
+      });
+
+      S.onLangChange(renderPage);
+      renderPage();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Textile &amp; Craft — Silk Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="site-header-host"></div>
+
+  <main>
+    <section class="dark-banner">
+      <div class="wrap">
+        <p id="cr-kicker" class="kicker"></p>
+        <h1 id="cr-title" class="display-title"></h1>
+        <p id="cr-sub" class="lede"></p>
+      </div>
+    </section>
+
+    <div id="craft-chapters"></div>
+
+    <section class="obsidian-band section-space" aria-labelledby="steps-heading">
+      <div class="wrap">
+        <h2 id="steps-heading" class="section-title"></h2>
+        <p id="steps-sub" class="lede" style="margin-top: 12px; color: var(--muted-dark);"></p>
+        <div id="steps-grid" class="steps-grid"></div>
+      </div>
+    </section>
+
+    <section class="obsidian-band section-space" style="border-top: 1px solid var(--rule-dark);" aria-labelledby="interior-heading">
+      <div class="wrap editorial-asymmetric">
+        <div class="editorial-frame">
+          <img id="cr-outro-img" src="assets/sac-wardrobe-umber-hand-fix.jpg" alt="" loading="lazy" />
+        </div>
+        <div>
+          <h2 id="interior-heading" class="section-title"></h2>
+          <p id="cr-outro-copy" class="lede" style="margin-top: 16px; color: var(--muted-dark);"></p>
+          <p id="cr-outro-note" class="meta-note" style="margin-top: 18px; color: var(--muted-dark);"></p>
+          <div style="margin-top: 30px;">
+            <a id="cr-outro-btn" class="btn-cinema" href="collection.html"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="catalog-data.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      var S = window.SILK_ATELIER;
+
+      var copy = {
+        pageTitle: { en: 'Textile & Craft — Silk Atelier', zh: '面料与工艺 — Silk Atelier' },
+        kicker: { en: 'Apparel textile discipline', zh: '成衣织造体系' },
+        title: { en: 'Real cloth, never printed on plastic.', zh: '真实成衣面料，而非塑料印花拟态。' },
+        sub: {
+          en: 'Three garment-grade textile traditions—Xiangyunsha silk with micro-sequin work, double-weft Shu brocade, and sculptural hand pleating—bonded and finished inside and out.',
+          zh: '香云纱与微珠片绣、经纬双线蜀锦、手工立体压褶三大成衣面料工艺，自表层织物至内衬收边悉数手工完成。'
+        },
+        stepsTitle: { en: 'Five-step making process', zh: '五步制壳工序' },
+        stepsSub: {
+          en: 'From motif proportioning on the loom or pressing table to manual edge assembly and cutout inspection.',
+          zh: '从纹样尺度推敲、定制选布、曲面贴合，到人工修边内衬与孔位质检。'
+        },
+        outroAlt: {
+          en: 'Styling illustration of Umber Texture Xiangyunsha silk case worn with a camel wool coat',
+          zh: '驼色羊毛大衣手持赭棕肌理香云纱手机壳穿搭示意'
+        },
+        outroTitle: { en: 'Tailored inside and worn as dress.', zh: '内外同修，随衣而行。' },
+        outroCopy: {
+          en: 'Edges are trimmed by hand and paired with a fitted interior lining so every sample sits naturally beside wool tailoring, heavy knitwear, and raw denim.',
+          zh: '包边经人工细修，内衬与壳体严丝合缝。无论配精纺羊毛西装、厚针织还是原色丹宁，皆如服饰本身的延续。'
+        },
+        outroNote: {
+          en: 'Styling outfits across the archive are presented as styling illustrations; camera frames on finished cases match the exact iPhone 16, 17, or 18 model confirmed during fit inquiry.',
+          zh: '全站人物穿搭图均为搭配示意；实际成品的镜头框与按键孔位，将以适配询问中最终确认的 iPhone 16 / 17 / 18 具体机型为准。'
+        },
+        outroBtn: {
+          en: 'Browse all ' + S.products.length + ' samples',
+          zh: '浏览全部 ' + S.products.length + ' 款样板'
+        }
+      };
+
+      function renderPage() {
+        S.renderHeader('craft', 'solid');
+        S.renderFooter();
+
+        document.title = S.t(copy.pageTitle);
+        document.getElementById('cr-kicker').textContent = S.t(copy.kicker);
+        document.getElementById('cr-title').textContent = S.t(copy.title);
+        document.getElementById('cr-sub').textContent = S.t(copy.sub);
+        document.getElementById('steps-heading').textContent = S.t(copy.stepsTitle);
+        document.getElementById('steps-sub').textContent = S.t(copy.stepsSub);
+        document.getElementById('cr-outro-img').alt = S.t(copy.outroAlt);
+        document.getElementById('interior-heading').textContent = S.t(copy.outroTitle);
+        document.getElementById('cr-outro-copy').textContent = S.t(copy.outroCopy);
+        document.getElementById('cr-outro-note').textContent = S.t(copy.outroNote);
+        document.getElementById('cr-outro-btn').textContent = S.t(copy.outroBtn);
+
+        document.getElementById('craft-chapters').innerHTML = S.crafts
+          .map(function (c, idx) {
+            var themeClass = 'chapter-' + c.theme;
+            var flipClass = idx % 2 === 1 ? 'chapter-split flip' : 'chapter-split';
+            var skuLinks = S.getProductsByCraft(c.id)
+              .map(function (p) {
+                return '<a class="sku-pill" href="product.html?sku=' + p.slug + '">' + S.escapeHtml(p.code + ' ' + S.t(p.name)) + '</a>';
+              })
+              .join('');
+
+            return (
+              '<section class="color-chapter ' +
+              themeClass +
+              '">' +
+              '  <div class="wrap ' +
+              flipClass +
+              '">' +
+              '    <div class="chapter-visuals duo-visuals">' +
+              '      <div class="v-frame">' +
+              '        <img src="' +
+              c.primaryImg +
+              '" alt="' +
+              S.escapeHtml(S.t(c.primaryAlt)) +
+              '" loading="lazy" />' +
+              '      </div>' +
+              '      <div class="v-frame' +
+              (c.macroSecondary ? ' is-macro' : '') +
+              '">' +
+              '        <img src="' +
+              c.secondaryImg +
+              '" alt="' +
+              S.escapeHtml(S.t(c.secondaryAlt)) +
+              '" loading="lazy" />' +
+              '      </div>' +
+              '    </div>' +
+              '    <div>' +
+              '      <h2 class="section-title">' +
+              S.escapeHtml(S.t(c.title)) +
+              '</h2>' +
+              '      <p class="chapter-lead">' +
+              S.escapeHtml(S.t(c.summary)) +
+              '</p>' +
+              '      <div class="sku-pill-row">' +
+              skuLinks +
+              '      </div>' +
+              '    </div>' +
+              '  </div>' +
+              '</section>'
+            );
+          })
+          .join('');
+
+        document.getElementById('steps-grid').innerHTML = S.makingSteps
+          .map(function (st) {
+            return (
+              '<div class="step-card">' +
+              '  <p class="step-num">' +
+              st.step +
+              '</p>' +
+              '  <h3>' +
+              S.escapeHtml(S.t(st.title)) +
+              '</h3>' +
+              '  <p>' +
+              S.escapeHtml(S.t(st.detail)) +
+              '</p>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      S.onLangChange(renderPage);
+      renderPage();
+    })();
+  </script>
+</body>
+</html>

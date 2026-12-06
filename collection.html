@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Collection — Silk Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="site-header-host"></div>
+
+  <main>
+    <div id="demo-banner-host"></div>
+
+    <section class="dark-banner is-compact">
+      <div class="wrap collection-banner-row">
+        <div>
+          <p id="col-kicker" class="kicker"></p>
+          <h1 id="col-title" class="display-title"></h1>
+        </div>
+        <p id="col-sub" class="lede"></p>
+      </div>
+    </section>
+
+    <section class="section-space-tight">
+      <div class="wrap">
+        <div class="filter-bar is-stacked">
+          <div class="catalog-toolbar-top">
+            <div id="filter-tabs" class="filter-tabs is-underline" role="group" aria-label="Filter by textile craft"></div>
+            <div class="catalog-controls-right">
+              <button id="filter-toggle-btn" type="button" class="filter-toggle-btn" aria-expanded="false">
+                <span id="filter-toggle-label"></span>
+                <span class="filter-toggle-dot" aria-hidden="true"></span>
+              </button>
+              <span id="collection-count" class="meta-note"></span>
+            </div>
+          </div>
+
+          <div id="catalog-advanced-bar" class="catalog-advanced-bar">
+            <div id="color-facet-row" class="color-facet-row" role="group" aria-label="Filter by color family"></div>
+            <input id="catalog-search" class="catalog-search" type="search" aria-label="Search samples" />
+          </div>
+        </div>
+
+        <div id="collection-grid" class="collection-catalog"></div>
+        <div id="load-more-host"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <script src="catalog-data.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      var S = window.SILK_ATELIER;
+      var PAGE_SIZE = 12;
+      var params = new URLSearchParams(window.location.search);
+      var demoNum = Number(params.get('demo') || 0);
+      var isDemo = demoNum >= 6;
+      var sourceList = isDemo ? S.getDemoProducts(demoNum) : S.products;
+
+      var craftFacets = S.getCraftFacets(sourceList);
+      var colorFacets = S.getColorFacets(sourceList);
+
+      var currentCraft = params.get('craft') || 'all';
+      if (currentCraft !== 'all' && !craftFacets.some(function (f) { return f.key === currentCraft; })) {
+        currentCraft = 'all';
+      }
+      var currentColor = 'all';
+      var searchQuery = '';
+      var visibleLimit = PAGE_SIZE;
+      var advancedOpen = sourceList.length >= 7;
+
+      var copy = {
+        pageTitle: { en: 'Collection — Silk Atelier', zh: '系列全览 — Silk Atelier' },
+        kicker: { en: 'Archive catalog', zh: '系列档案' },
+        titleReal: { en: 'Curated archive', zh: '典藏织物系列' },
+        titleMany: { en: 'Textile archive', zh: '织物全系列' },
+        sub: {
+          en: 'Xiangyunsha silk, double-weft Shu brocade, and sculptural hand pleating—filtered by textile discipline and color.',
+          zh: '香云纱、双纬蜀锦与手工立体压褶，可按工艺大类、主色系或关键词自在筛选。'
+        },
+        allLabel: { en: 'All', zh: '全部' },
+        filterBtn: { en: 'Filter', zh: '筛选' },
+        colorLabel: { en: 'Tone', zh: '色系' },
+        colorAll: { en: 'All tones', zh: '全部色系' },
+        searchPh: { en: 'Search SKU or motif', zh: '搜款号或花色' },
+        inspectBtn: { en: 'Inspect piece', zh: '进入品鉴' },
+        loadMore: { en: 'Load more pieces', zh: '加载更多款式' },
+        emptyTitle: { en: 'No matching textile pieces found.', zh: '暂无符合当前筛选条件的款式。' },
+        resetBtn: { en: 'Reset filters', zh: '重置全部筛选' },
+        demoNotice: {
+          en: 'Multi-SKU layout preview (' + sourceList.length + ' simulated pieces) — built to show 3-column desktop / 2-column mobile gallery, dynamic craft tabs, color filter, and pagination.',
+          zh: '当前为多 SKU 布局模拟预览（共 ' + sourceList.length + ' 款演示数据），用于检验未来扩品后的多维筛选、色系色卡、搜索与分页质感。'
+        },
+        demoExit: { en: 'Return to real ' + S.products.length + ' pieces', zh: '切回真实 ' + S.products.length + ' 款' }
+      };
+
+      function matchesSearch(p, q) {
+        if (!q) return true;
+        var hay = [
+          p.code,
+          p.name.en,
+          p.name.zh,
+          p.craftLabel.en,
+          p.craftLabel.zh,
+          p.colorLabel ? p.colorLabel.en : '',
+          p.colorLabel ? p.colorLabel.zh : ''
+        ].join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      }
+
+      function getFiltered() {
+        var q = searchQuery.trim().toLowerCase();
+        return sourceList.filter(function (p) {
+          if (currentCraft !== 'all' && p.craftGroup !== currentCraft) return false;
+          if (currentColor !== 'all' && p.colorFamily !== currentColor) return false;
+          return matchesSearch(p, q);
+        });
+      }
+
+      function syncAdvancedUI() {
+        var bar = document.getElementById('catalog-advanced-bar');
+        var toggleBtn = document.getElementById('filter-toggle-btn');
+        var isAlwaysExpanded = sourceList.length >= 7;
+        if (isAlwaysExpanded) {
+          toggleBtn.style.display = 'none';
+          bar.classList.remove('is-collapsed');
+          return;
+        }
+        toggleBtn.style.display = 'inline-flex';
+        toggleBtn.setAttribute('aria-expanded', advancedOpen ? 'true' : 'false');
+        toggleBtn.classList.toggle('is-open', advancedOpen);
+        toggleBtn.classList.toggle('has-active-filters', currentColor !== 'all' || searchQuery.trim() !== '');
+        bar.classList.toggle('is-collapsed', !advancedOpen);
+      }
+
+      function syncCraftUrl() {
+        try {
+          var nextParams = new URLSearchParams(window.location.search);
+          if (currentCraft === 'all') {
+            nextParams.delete('craft');
+          } else {
+            nextParams.set('craft', currentCraft);
+          }
+          var qs = nextParams.toString();
+          var target = window.location.pathname + (qs ? '?' + qs : '');
+          window.history.replaceState(null, '', target);
+        } catch (e) {}
+      }
+
+      function renderDemoBanner() {
+        var host = document.getElementById('demo-banner-host');
+        if (!isDemo) {
+          host.innerHTML = '';
+          return;
+        }
+        host.innerHTML =
+          '<div class="demo-banner">' +
+          '  <div class="wrap demo-banner-inner">' +
+          '    <span>' + S.escapeHtml(S.t(copy.demoNotice)) + '</span>' +
+          '    <a class="link-quiet" href="collection.html">' + S.escapeHtml(S.t(copy.demoExit)) + '</a>' +
+          '  </div>' +
+          '</div>';
+      }
+
+      function renderToolbars() {
+        var q = searchQuery.trim().toLowerCase();
+        var baseForCraft = sourceList.filter(function (p) {
+          if (currentColor !== 'all' && p.colorFamily !== currentColor) return false;
+          return matchesSearch(p, q);
+        });
+        var craftCounts = {};
+        baseForCraft.forEach(function (p) {
+          craftCounts[p.craftGroup] = (craftCounts[p.craftGroup] || 0) + 1;
+        });
+
+        var craftHtml =
+          '<button type="button" class="filter-tab' + (currentCraft === 'all' ? ' is-active' : '') + (baseForCraft.length === 0 ? ' is-dimmed' : '') + '" data-craft="all">' +
+          S.escapeHtml(S.t(copy.allLabel)) + '<sup>' + baseForCraft.length + '</sup></button>' +
+          craftFacets.map(function (f) {
+            var liveCount = craftCounts[f.key] || 0;
+            var cls = 'filter-tab' + (currentCraft === f.key ? ' is-active' : '') + (liveCount === 0 && currentCraft !== f.key ? ' is-dimmed' : '');
+            return (
+              '<button type="button" class="' + cls + '" data-craft="' + S.escapeHtml(f.key) + '">' +
+              S.escapeHtml(S.t(f.label)) + '<sup>' + liveCount + '</sup></button>'
+            );
+          }).join('');
+        document.getElementById('filter-tabs').innerHTML = craftHtml;
+
+        var baseForColor = sourceList.filter(function (p) {
+          if (currentCraft !== 'all' && p.craftGroup !== currentCraft) return false;
+          return matchesSearch(p, q);
+        });
+        var colorCounts = {};
+        baseForColor.forEach(function (p) {
+          if (p.colorFamily) {
+            colorCounts[p.colorFamily] = (colorCounts[p.colorFamily] || 0) + 1;
+          }
+        });
+
+        var colorHtml =
+          '<span class="color-facet-label">' + S.escapeHtml(S.t(copy.colorLabel)) + '</span>' +
+          '<button type="button" class="color-dot-btn' + (currentColor === 'all' ? ' is-active' : '') + '" data-color="all">' +
+          S.escapeHtml(S.t(copy.colorAll)) + '</button>' +
+          colorFacets.map(function (c) {
+            var liveCount = colorCounts[c.key] || 0;
+            var cls = 'color-dot-btn' + (currentColor === c.key ? ' is-active' : '') + (liveCount === 0 && currentColor !== c.key ? ' is-dimmed' : '');
+            return (
+              '<button type="button" class="' + cls + '" data-color="' + S.escapeHtml(c.key) + '">' +
+              '  <span class="color-dot" style="background:' + S.escapeHtml(c.hex) + ';"></span>' +
+              '  <span>' + S.escapeHtml(S.t(c.label)) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+        document.getElementById('color-facet-row').innerHTML = colorHtml;
+        syncAdvancedUI();
+      }
+
+      function renderGrid() {
+        var grid = document.getElementById('collection-grid');
+        var countEl = document.getElementById('collection-count');
+        var loadHost = document.getElementById('load-more-host');
+        var isZh = S.getLang() === 'zh';
+
+        var filtered = getFiltered();
+        var shown = filtered.slice(0, visibleLimit);
+
+        countEl.textContent = isZh
+          ? '共 ' + filtered.length + ' 款'
+          : filtered.length + (filtered.length === 1 ? ' piece' : ' pieces');
+
+        if (filtered.length === 0) {
+          grid.className = 'collection-catalog';
+          grid.innerHTML =
+            '<div class="catalog-empty">' +
+            '  <p class="lede" style="margin-inline:auto;">' + S.escapeHtml(S.t(copy.emptyTitle)) + '</p>' +
+            '  <div style="margin-top:22px;"><button id="reset-filters-btn" type="button" class="btn-outline-dark">' + S.escapeHtml(S.t(copy.resetBtn)) + '</button></div>' +
+            '</div>';
+          loadHost.innerHTML = '';
+          document.getElementById('reset-filters-btn').addEventListener('click', function () {
+            currentCraft = 'all';
+            currentColor = 'all';
+            searchQuery = '';
+            visibleLimit = PAGE_SIZE;
+            document.getElementById('catalog-search').value = '';
+            renderToolbars();
+            renderGrid();
+          });
+          return;
+        }
+
+        if (shown.length === 1) {
+          grid.className = 'collection-catalog is-layout-1';
+          var single = shown[0];
+          grid.innerHTML =
+            '<article class="single-showcase">' +
+            '  <a class="single-showcase-media" href="product.html?sku=' + single.slug + '">' +
+            '    <img src="' + single.studioImg + '" alt="' + S.escapeHtml(S.t(single.altStudio)) + '" />' +
+            '  </a>' +
+            '  <div class="single-showcase-copy">' +
+            '    <p class="single-showcase-code">' + S.escapeHtml(single.code) + '</p>' +
+            '    <h2 class="section-title">' + S.escapeHtml(S.t(single.name)) + '</h2>' +
+            '    <p class="piece-craft" style="margin-top:12px;">' + S.escapeHtml(S.t(single.craftLabel)) + '</p>' +
+            '    <p class="lede" style="margin-top:18px;">' + S.escapeHtml(S.t(single.description)) + '</p>' +
+            '    <div style="margin-top:28px;">' +
+            '      <a class="btn-dark" href="product.html?sku=' + single.slug + '">' + S.escapeHtml(S.t(copy.inspectBtn)) + '</a>' +
+            '    </div>' +
+            '  </div>' +
+            '</article>';
+        } else {
+          var layoutCls = (shown.length === 5 || shown.length === 3) ? 'is-layout-' + shown.length : 'is-layout-many';
+          grid.className = 'collection-catalog ' + layoutCls;
+          grid.innerHTML = shown
+            .map(function (p, idx) {
+              return (
+                '<a class="piece-card catalog-card' + (idx === 0 ? ' is-lead' : '') + '" href="product.html?sku=' + p.slug + '">' +
+                '  <div class="piece-media">' +
+                '    <img src="' + p.studioImg + '" alt="' + S.escapeHtml(S.t(p.altStudio)) + '" />' +
+                '  </div>' +
+                '  <div class="piece-info">' +
+                '    <h2 class="piece-title">' + S.escapeHtml(S.t(p.name)) + '</h2>' +
+                '    <span class="piece-code">' + S.escapeHtml(p.code) + '</span>' +
+                '  </div>' +
+                '  <p class="piece-craft">' + S.escapeHtml(S.t(p.craftLabel)) + '</p>' +
+                '</a>'
+              );
+            })
+            .join('');
+        }
+
+        if (filtered.length > shown.length) {
+          var statusText = isZh
+            ? '当前展示 ' + shown.length + ' / ' + filtered.length + ' 款'
+            : 'Showing ' + shown.length + ' of ' + filtered.length + ' pieces';
+          loadHost.innerHTML =
+            '<div class="load-more-wrap">' +
+            '  <span class="meta-note">' + statusText + '</span>' +
+            '  <button id="load-more-btn" type="button" class="btn-outline-dark">' + S.escapeHtml(S.t(copy.loadMore)) + '</button>' +
+            '</div>';
+          document.getElementById('load-more-btn').addEventListener('click', function () {
+            visibleLimit += PAGE_SIZE;
+            renderGrid();
+          });
+        } else {
+          loadHost.innerHTML = '';
+        }
+      }
+
+      function renderPage() {
+        S.renderHeader('collection', 'solid');
+        S.renderFooter();
+        document.title = S.t(copy.pageTitle);
+        renderDemoBanner();
+        document.getElementById('col-kicker').textContent = S.t(copy.kicker);
+        document.getElementById('col-title').textContent = sourceList.length <= 6 ? S.t(copy.titleReal) : S.t(copy.titleMany);
+        document.getElementById('col-sub').textContent = S.t(copy.sub);
+        document.getElementById('filter-toggle-label').textContent = S.t(copy.filterBtn);
+        document.getElementById('catalog-search').placeholder = S.t(copy.searchPh);
+        renderToolbars();
+        renderGrid();
+      }
+
+      document.getElementById('filter-toggle-btn').addEventListener('click', function () {
+        advancedOpen = !advancedOpen;
+        syncAdvancedUI();
+      });
+
+      document.getElementById('filter-tabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('.filter-tab');
+        if (!btn) return;
+        currentCraft = btn.getAttribute('data-craft');
+        visibleLimit = PAGE_SIZE;
+        syncCraftUrl();
+        renderToolbars();
+        renderGrid();
+      });
+
+      document.getElementById('color-facet-row').addEventListener('click', function (e) {
+        var btn = e.target.closest('.color-dot-btn');
+        if (!btn) return;
+        var picked = btn.getAttribute('data-color');
+        currentColor = (picked === currentColor && picked !== 'all') ? 'all' : picked;
+        visibleLimit = PAGE_SIZE;
+        renderToolbars();
+        renderGrid();
+      });
+
+      document.getElementById('catalog-search').addEventListener('input', function (e) {
+        searchQuery = e.target.value || '';
+        visibleLimit = PAGE_SIZE;
+        renderToolbars();
+        renderGrid();
+      });
+
+      S.onLangChange(renderPage);
+      renderPage();
+    })();
+  </script>
+</body>
+</html>

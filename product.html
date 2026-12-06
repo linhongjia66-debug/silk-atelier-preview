@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample Detail — Silk Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="site-header-host"></div>
+
+  <main>
+    <div class="wrap">
+      <nav id="product-breadcrumb" class="product-breadcrumb" aria-label="Breadcrumb"></nav>
+      <div class="product-layout">
+        <div>
+          <div class="mobile-gallery-counter">
+            <span id="swipe-label"></span>
+            <span id="mobile-counter-text">1 / 3</span>
+          </div>
+          <div id="product-stream" class="product-stream"></div>
+        </div>
+
+        <aside class="product-sticky">
+          <p id="p-code" class="product-sku-line"></p>
+          <h1 id="p-name" class="product-title"></h1>
+          <p id="p-craft" class="product-craft-subtitle"></p>
+          <p id="p-desc" class="product-summary"></p>
+
+          <div class="product-action-stack">
+            <a id="p-inquire-btn" class="btn-dark" href="about.html#inquire"></a>
+            <p id="p-fit-note" class="product-fit-note"></p>
+          </div>
+
+          <div class="accordion-list">
+            <details class="accordion-item" open>
+              <summary id="acc-title-surface"></summary>
+              <div id="acc-surface" class="accordion-body"></div>
+            </details>
+            <details class="accordion-item">
+              <summary id="acc-title-making"></summary>
+              <div id="acc-making" class="accordion-body"></div>
+            </details>
+            <details class="accordion-item">
+              <summary id="acc-title-fit"></summary>
+              <div id="acc-fit" class="accordion-body"></div>
+            </details>
+            <details class="accordion-item">
+              <summary id="acc-title-care"></summary>
+              <div id="acc-care" class="accordion-body"></div>
+            </details>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section class="section-space-tight" style="border-top: 1px solid var(--rule-light);" aria-labelledby="more-heading">
+      <div class="wrap">
+        <div class="spread-header" style="margin-bottom: 32px;">
+          <h2 id="more-heading" class="section-title"></h2>
+          <a id="more-link" class="link-quiet" href="collection.html"></a>
+        </div>
+        <div id="more-grid" class="gallery-grid-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-host"></div>
+
+  <div id="product-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image inspection" hidden>
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-counter" class="lightbox-counter">1 / 3</span>
+        <div class="lightbox-bar-actions">
+          <button id="lightbox-zoom-btn" type="button" class="lightbox-btn"></button>
+          <button id="lightbox-close-btn" type="button" class="lightbox-btn"></button>
+        </div>
+      </div>
+      <div id="lightbox-stage" class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-foot">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <div class="lightbox-nav">
+          <button id="lightbox-prev-btn" type="button" class="lightbox-btn"></button>
+          <button id="lightbox-next-btn" type="button" class="lightbox-btn"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="catalog-data.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      var S = window.SILK_ATELIER;
+      var params = new URLSearchParams(window.location.search);
+      var sku = (params.get('sku') || 'sac-01').toLowerCase();
+      var p = S.getProduct(sku);
+      var currentFrames = [];
+      var activeSlideIdx = 0;
+      var lightboxIdx = 0;
+      var lightboxMacro = false;
+      var lastLightboxTrigger = null;
+
+      var copy = {
+        crumbCollection: { en: 'Collection', zh: '全系列' },
+        swipe: { en: 'Swipe views', zh: '左右滑动看图' },
+        zoomHint: { en: 'Zoom', zh: '放大细节' },
+        zoomMacroToggle: { en: '2.15× Macro', zh: '2.15× 织纹微距' },
+        zoomFullToggle: { en: 'Full frame', zh: '整幅视图' },
+        closeBox: { en: 'Close', zh: '关闭' },
+        prevSlide: { en: 'Prev', zh: '上一张' },
+        nextSlide: { en: 'Next', zh: '下一张' },
+        archiveTag: { en: ' — Archive piece', zh: ' · 典藏样板' },
+        inquireBtn: { en: 'Inquire for device fit', zh: '询问机型适配' },
+        fitNote: {
+          en: 'Fit inquiries open for iPhone 16, 17, and 18 series. Showcase archive — no online checkout.',
+          zh: '可询 iPhone 16 / 17 / 18 系列。当前为展示站样板，暂不开放线上结账。'
+        },
+        accSurface: { en: 'Textile & surface', zh: '面料与表面工艺' },
+        accMaking: { en: 'Five-step making', zh: '五步手工制壳工序' },
+        accFit: { en: 'Device fit', zh: '适配机型说明' },
+        accFitBody: {
+          en: 'Fit inquiries are open across the iPhone 16, 17, and 18 series. Share your exact model and sample code so availability for that camera frame and button layout can be confirmed.',
+          zh: '开放 iPhone 16 / 17 / 18 系列适配询问；提交具体机型与款式编号后，将按对应镜头框与按键结构为您核实匹配。'
+        },
+        accCare: { en: 'Unique cut & care', zh: '独幅裁切与养护' },
+        studioCap: { en: 'Studio view — ', zh: '棚拍全貌 — ' },
+        macroCap: { en: 'Surface macro under obsidian lighting — ', zh: '玄墨聚光微距特写 — ' },
+        macroAltSuffix: { en: ' macro surface texture study', zh: ' 表面织纹微距特写' },
+        moreHeading: { en: 'Related archive pieces', zh: '同系织物推荐' },
+        moreLink: {
+          en: 'View all (' + S.products.length + ')',
+          zh: '查看全系列（' + S.products.length + ' 款）'
+        }
+      };
+
+      var streamEl = document.getElementById('product-stream');
+      var lightboxEl = document.getElementById('product-lightbox');
+      var lightboxStage = document.getElementById('lightbox-stage');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxCaption = document.getElementById('lightbox-caption');
+      var lightboxCounter = document.getElementById('lightbox-counter');
+      var lightboxZoomBtn = document.getElementById('lightbox-zoom-btn');
+      var lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+      var lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
+      var lightboxNextBtn = document.getElementById('lightbox-next-btn');
+
+      function updateLightboxView() {
+        var f = currentFrames[lightboxIdx];
+        if (!f) return;
+        lightboxImg.src = f.src;
+        lightboxImg.alt = f.alt;
+        lightboxCaption.textContent = f.caption;
+        lightboxCounter.textContent = (lightboxIdx + 1) + ' / ' + currentFrames.length;
+        lightboxStage.classList.toggle('is-macro-zoom', lightboxMacro);
+        lightboxZoomBtn.classList.toggle('is-active', lightboxMacro);
+        lightboxZoomBtn.textContent = lightboxMacro ? S.t(copy.zoomFullToggle) : S.t(copy.zoomMacroToggle);
+        lightboxCloseBtn.textContent = S.t(copy.closeBox);
+        lightboxPrevBtn.textContent = S.t(copy.prevSlide);
+        lightboxNextBtn.textContent = S.t(copy.nextSlide);
+        var showNav = currentFrames.length > 1;
+        lightboxPrevBtn.style.display = showNav ? '' : 'none';
+        lightboxNextBtn.style.display = showNav ? '' : 'none';
+      }
+
+      function openLightbox(idx, triggerEl) {
+        if (!currentFrames[idx]) return;
+        lastLightboxTrigger = triggerEl || document.activeElement;
+        lightboxIdx = idx;
+        lightboxMacro = currentFrames[idx].type === 'obsidian-macro';
+        updateLightboxView();
+        lightboxEl.hidden = false;
+        document.body.style.overflow = 'hidden';
+        lightboxCloseBtn.focus();
+      }
+
+      function closeLightbox() {
+        if (lightboxEl.hidden) return;
+        lightboxEl.hidden = true;
+        document.body.style.overflow = '';
+        if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+          lastLightboxTrigger.focus();
+        }
+      }
+
+      function renderPage() {
+        S.renderHeader('collection', 'solid');
+        S.renderFooter();
+
+        var pName = S.t(p.name);
+        var pCraft = S.t(p.craftLabel);
+        var craftGroupLabel = p.craftGroupLabel ? S.t(p.craftGroupLabel) : pCraft;
+        var colon = S.getLang() === 'zh' ? '：' : ': ';
+
+        document.title = pName + ' (' + p.code + ') — Silk Atelier';
+        document.getElementById('product-breadcrumb').innerHTML =
+          '<a href="collection.html">' + S.escapeHtml(S.t(copy.crumbCollection)) + '</a>' +
+          '<span class="crumb-sep">/</span>' +
+          '<a href="collection.html?craft=' + encodeURIComponent(p.craftGroup) + '">' + S.escapeHtml(craftGroupLabel) + '</a>' +
+          '<span class="crumb-sep">/</span>' +
+          '<span class="crumb-current">' + S.escapeHtml(p.code) + '</span>';
+
+        document.getElementById('swipe-label').textContent = S.t(copy.swipe);
+        document.getElementById('p-code').textContent = p.code + S.t(copy.archiveTag);
+        document.getElementById('p-name').textContent = pName;
+        document.getElementById('p-craft').textContent = pCraft;
+        document.getElementById('p-desc').textContent = S.t(p.description);
+        document.getElementById('p-inquire-btn').textContent = S.t(copy.inquireBtn);
+        document.getElementById('p-inquire-btn').href = 'about.html?sku=' + p.slug + '#inquire';
+        document.getElementById('p-fit-note').textContent = S.t(copy.fitNote);
+
+        document.getElementById('acc-title-surface').textContent = S.t(copy.accSurface);
+        document.getElementById('acc-title-making').textContent = S.t(copy.accMaking);
+        document.getElementById('acc-title-fit').textContent = S.t(copy.accFit);
+        document.getElementById('acc-title-care').textContent = S.t(copy.accCare);
+
+        document.getElementById('acc-surface').textContent = S.t(p.surfaceNote);
+        document.getElementById('acc-fit').textContent = S.t(copy.accFitBody);
+        document.getElementById('acc-care').textContent = S.t(p.careNote);
+        document.getElementById('acc-making').innerHTML =
+          '<ol>' +
+          S.makingSteps
+            .map(function (st) {
+              return '<li><strong>' + S.escapeHtml(S.t(st.title)) + colon + '</strong> ' + S.escapeHtml(S.t(st.detail)) + '</li>';
+            })
+            .join('') +
+          '</ol>';
+
+        currentFrames = [
+          {
+            type: 'standard',
+            src: p.studioImg,
+            alt: S.t(p.altStudio),
+            caption: S.t(copy.studioCap) + p.code + ' ' + pName
+          },
+          {
+            type: 'obsidian-macro',
+            src: p.studioImg,
+            alt: pName + S.t(copy.macroAltSuffix),
+            caption: S.t(copy.macroCap) + pCraft
+          }
+        ];
+
+        if (p.wardrobeImg) {
+          currentFrames.push({
+            type: 'standard',
+            src: p.wardrobeImg,
+            alt: S.t(p.altWardrobe),
+            caption: S.t(p.wardrobeCaption)
+          });
+        }
+
+        if (activeSlideIdx >= currentFrames.length) {
+          activeSlideIdx = 0;
+        }
+
+        var zoomHintText = S.escapeHtml(S.t(copy.zoomHint));
+        streamEl.innerHTML = currentFrames
+          .map(function (f, idx) {
+            if (f.type === 'obsidian-macro') {
+              return (
+                '<figure class="product-figure">' +
+                '  <div class="product-figure-frame is-obsidian-macro" role="button" tabindex="0" data-frame-idx="' + idx + '" aria-label="' + zoomHintText + '">' +
+                '    <div class="obsidian-macro-inner">' +
+                '      <img src="' + f.src + '" alt="' + S.escapeHtml(f.alt) + '" />' +
+                '    </div>' +
+                '    <span class="figure-zoom-hint">' + zoomHintText + '</span>' +
+                '  </div>' +
+                '  <figcaption>' + S.escapeHtml(f.caption) + '</figcaption>' +
+                '</figure>'
+              );
+            }
+            return (
+              '<figure class="product-figure">' +
+              '  <div class="product-figure-frame" role="button" tabindex="0" data-frame-idx="' + idx + '" aria-label="' + zoomHintText + '">' +
+              '    <img src="' + f.src + '" alt="' + S.escapeHtml(f.alt) + '" />' +
+              '    <span class="figure-zoom-hint">' + zoomHintText + '</span>' +
+              '  </div>' +
+              '  <figcaption>' + S.escapeHtml(f.caption) + '</figcaption>' +
+              '</figure>'
+            );
+          })
+          .join('');
+
+        // 切语言重绘时保留当前滑图位置，不强制弹回第一张
+        var first = streamEl.querySelector('.product-figure');
+        if (first && activeSlideIdx > 0 && first.offsetWidth > 0) {
+          streamEl.scrollLeft = activeSlideIdx * (first.offsetWidth + 12);
+        } else {
+          streamEl.scrollLeft = 0;
+        }
+        document.getElementById('mobile-counter-text').textContent = (activeSlideIdx + 1) + ' / ' + currentFrames.length;
+        if (!lightboxEl.hidden) {
+          updateLightboxView();
+        }
+
+        document.getElementById('more-heading').textContent = S.t(copy.moreHeading);
+        document.getElementById('more-link').textContent = S.t(copy.moreLink);
+
+        var others = S.getRelatedProducts(p.slug, 4);
+
+        document.getElementById('more-grid').innerHTML = others
+          .map(function (item) {
+            return (
+              '<a class="piece-card" href="product.html?sku=' +
+              item.slug +
+              '">' +
+              '  <div class="piece-media">' +
+              '    <img src="' +
+              item.studioImg +
+              '" alt="' +
+              S.escapeHtml(S.t(item.altStudio)) +
+              '" loading="lazy" />' +
+              '  </div>' +
+              '  <div class="piece-info">' +
+              '    <h3 class="piece-title">' +
+              S.escapeHtml(S.t(item.name)) +
+              '</h3>' +
+              '    <span class="piece-code">' +
+              S.escapeHtml(item.code) +
+              '</span>' +
+              '  </div>' +
+              '  <p class="piece-craft">' +
+              S.escapeHtml(S.t(item.craftLabel)) +
+              '</p>' +
+              '</a>'
+            );
+          })
+          .join('');
+      }
+
+      streamEl.addEventListener('scroll', function () {
+        var first = streamEl.querySelector('.product-figure');
+        if (!first || first.offsetWidth === 0) return;
+        var step = first.offsetWidth + 12;
+        activeSlideIdx = Math.min(currentFrames.length - 1, Math.max(0, Math.round(streamEl.scrollLeft / step)));
+        document.getElementById('mobile-counter-text').textContent = (activeSlideIdx + 1) + ' / ' + currentFrames.length;
+      });
+
+      streamEl.addEventListener('click', function (e) {
+        var frame = e.target.closest('.product-figure-frame');
+        if (!frame) return;
+        openLightbox(Number(frame.getAttribute('data-frame-idx')), frame);
+      });
+
+      streamEl.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var frame = e.target.closest('.product-figure-frame');
+        if (!frame) return;
+        e.preventDefault();
+        openLightbox(Number(frame.getAttribute('data-frame-idx')), frame);
+      });
+
+      lightboxZoomBtn.addEventListener('click', function () {
+        lightboxMacro = !lightboxMacro;
+        updateLightboxView();
+      });
+
+      lightboxCloseBtn.addEventListener('click', closeLightbox);
+
+      lightboxPrevBtn.addEventListener('click', function () {
+        lightboxIdx = (lightboxIdx - 1 + currentFrames.length) % currentFrames.length;
+        lightboxMacro = currentFrames[lightboxIdx].type === 'obsidian-macro';
+        updateLightboxView();
+      });
+
+      lightboxNextBtn.addEventListener('click', function () {
+        lightboxIdx = (lightboxIdx + 1) % currentFrames.length;
+        lightboxMacro = currentFrames[lightboxIdx].type === 'obsidian-macro';
+        updateLightboxView();
+      });
+
+      lightboxEl.addEventListener('click', function (e) {
+        if (e.target === lightboxEl) closeLightbox();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (lightboxEl.hidden) return;
+        if (e.key === 'Escape') {
+          closeLightbox();
+        } else if (e.key === 'ArrowLeft' && currentFrames.length > 1) {
+          lightboxIdx = (lightboxIdx - 1 + currentFrames.length) % currentFrames.length;
+          lightboxMacro = currentFrames[lightboxIdx].type === 'obsidian-macro';
+          updateLightboxView();
+        } else if (e.key === 'ArrowRight' && currentFrames.length > 1) {
+          lightboxIdx = (lightboxIdx + 1) % currentFrames.length;
+          lightboxMacro = currentFrames[lightboxIdx].type === 'obsidian-macro';
+          updateLightboxView();
+        }
+      });
+
+      S.onLangChange(renderPage);
+      renderPage();
+    })();
+  </script>
+</body>
+</html>
