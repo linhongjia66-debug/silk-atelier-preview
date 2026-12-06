@@ -58,8 +58,8 @@
   }
 
   var brand = {
-    name: 'Silk Atelier',
-    email: 'atelier@example.com',
+    name: 'Sericavow',
+    email: 'hello@sericavow.com',
     deviceSeries: ['iPhone 16', 'iPhone 17', 'iPhone 18']
   };
 
@@ -283,8 +283,8 @@
       linkFit: { en: 'Device fit inquiry', zh: '机型适配询问' },
       linkTrade: { en: 'Studio & wholesale inquiries', zh: '买手店与批量合作' },
       bottomLeft: {
-        en: 'Silk Atelier — Showcase archive for iPhone 16, 17 & 18 fit review.',
-        zh: 'Silk Atelier — 展示站样板，支持 iPhone 16 / 17 / 18 机型适配确认。'
+        en: 'Sericavow — Showcase archive for iPhone 16, 17 & 18 fit review.',
+        zh: 'Sericavow — 展示站样板，支持 iPhone 16 / 17 / 18 机型适配确认。'
       },
       bottomRight: {
         en: 'Private studio fit inquiries — prepare summary on Atelier page',
@@ -483,7 +483,7 @@
       '    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">' +
       '      <span></span><span></span>' +
       '    </button>' +
-      '    <a class="brand-wordmark" href="index.html">Silk Atelier</a>' +
+      '    <a class="brand-wordmark" href="index.html">Sericavow</a>' +
       '    <div class="header-actions">' +
       langSwitchHtml +
       '      <a class="nav-link header-inquire-link' +
@@ -497,7 +497,7 @@
       '<div id="mobile-drawer" class="mobile-drawer" hidden>' +
       '  <div class="mobile-drawer-inner">' +
       '    <div class="mobile-drawer-top">' +
-      '      <span class="brand-wordmark">Silk Atelier</span>' +
+      '      <span class="brand-wordmark">Sericavow</span>' +
       '      <div style="display:flex; align-items:center; gap:16px;">' +
       langSwitchHtml +
       '        <button type="button" class="drawer-close" aria-label="Close menu">' +
@@ -603,7 +603,7 @@
       '<footer class="site-footer">' +
       '  <div class="wrap footer-grid">' +
       '    <div class="footer-brand">' +
-      '      <a class="brand-wordmark" href="index.html">Silk Atelier</a>' +
+      '      <a class="brand-wordmark" href="index.html">Sericavow</a>' +
       '      <p class="footer-copy">' +
       escapeHtml(t(ui.footer.copy)) +
       '</p>' +

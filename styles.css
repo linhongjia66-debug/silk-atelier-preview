@@ -1779,30 +1779,35 @@ h1, h2, h3, .serif {
 
 @media (max-width: 767px) {
   :root {
-    --header-h: 60px;
+    --header-h: 58px;
   }
 
   .wrap,
   .header-inner {
-    width: calc(100% - 44px);
+    width: calc(100% - 48px);
   }
 
   .section-space {
-    padding-block: 64px;
+    padding-block: 76px;
   }
 
   .section-space-tight {
-    padding-block: 44px;
+    padding-block: 52px;
   }
 
   .display-title {
-    font-size: clamp(2.05rem, 8.5vw, 2.65rem);
-    line-height: 1.1;
+    font-size: clamp(1.9rem, 7.8vw, 2.45rem);
+    line-height: 1.12;
   }
 
   .section-title {
-    font-size: clamp(1.65rem, 7vw, 2.15rem);
-    line-height: 1.14;
+    font-size: clamp(1.55rem, 6.4vw, 2rem);
+    line-height: 1.16;
+  }
+
+  .lede {
+    font-size: 13.5px;
+    line-height: 1.68;
   }
 
   .header-nav {
@@ -1814,8 +1819,8 @@ h1, h2, h3, .serif {
   }
 
   .brand-wordmark {
-    font-size: 1.12rem;
-    letter-spacing: 0.16em;
+    font-size: 1.08rem;
+    letter-spacing: 0.2em;
   }
 
   .header-actions .header-inquire-link {
@@ -1824,13 +1829,13 @@ h1, h2, h3, .serif {
 
   html.is-zh .hero-title {
     max-width: none;
-    line-height: 1.2;
+    line-height: 1.22;
   }
 
   html.is-zh .display-title,
   html.is-zh .section-title,
   html.is-zh .theatre-quote {
-    line-height: 1.24;
+    line-height: 1.26;
   }
 
   .cinema-hero {
@@ -1839,18 +1844,18 @@ h1, h2, h3, .serif {
   }
 
   .hero-bg {
-    object-position: 54% 24%;
+    object-position: 54% 22%;
   }
 
   .hero-scrim {
-    background: linear-gradient(180deg, rgba(13, 12, 11, 0.36) 0%, rgba(13, 12, 11, 0.14) 38%, rgba(13, 12, 11, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(13, 12, 11, 0.28) 0%, rgba(13, 12, 11, 0.04) 48%, rgba(13, 12, 11, 0.88) 100%);
   }
 
   .hero-content {
     flex-direction: column;
     align-items: flex-start;
-    padding: 96px 22px 28px;
-    gap: 20px;
+    padding: 88px 24px 26px;
+    gap: 16px;
   }
 
   .hero-content > * {
@@ -1858,26 +1863,27 @@ h1, h2, h3, .serif {
   }
 
   .hero-title {
-    font-size: clamp(2.1rem, 8.8vw, 2.75rem);
-    line-height: 1.08;
-    max-width: 11ch;
+    font-size: clamp(1.85rem, 7.6vw, 2.35rem);
+    line-height: 1.1;
+    max-width: 12ch;
   }
 
   .hero-sub {
-    font-size: 13.5px;
-    line-height: 1.62;
-    margin-top: 12px;
-    max-width: 34ch;
+    font-size: 13px;
+    line-height: 1.58;
+    margin-top: 10px;
+    max-width: 31ch;
   }
 
   .hero-actions {
-    margin-top: 20px;
-    gap: 16px;
+    margin-top: 16px;
+    gap: 14px;
   }
 
   .btn-cinema {
-    min-height: 44px;
-    padding: 0 22px;
+    min-height: 40px;
+    padding: 0 20px;
+    font-size: 11px;
   }
 
   .hero-film-switch {
@@ -1887,9 +1893,9 @@ h1, h2, h3, .serif {
     align-items: center;
     overflow-x: auto;
     scrollbar-width: none;
-    gap: 18px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(252, 251, 249, 0.16);
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(252, 251, 249, 0.14);
   }
 
   .hero-film-switch::-webkit-scrollbar {
@@ -1899,27 +1905,58 @@ h1, h2, h3, .serif {
   .film-btn {
     white-space: nowrap;
     flex-shrink: 0;
-    font-size: 11px;
+    font-size: 10.5px;
+    padding: 4px 0;
   }
 
-  .macro-triptych,
   .gallery-grid-2 {
     grid-template-columns: 1fr;
-    gap: 44px;
+    gap: 40px;
+  }
+
+  .editorial-statement {
+    margin-bottom: 32px;
   }
 
   .proof-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding-block: 26px;
-    margin-bottom: 40px;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    border-top: 0;
+    border-bottom: 0;
+    padding-block: 0 4px;
+    margin-bottom: 44px;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+
+  .proof-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .proof-item {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+    background: var(--warm-stone);
+    border-top: 1px solid var(--gold-line);
+    padding: 18px 18px 20px;
+  }
+
+  .proof-title {
+    font-size: 1.12rem;
+  }
+
+  .proof-desc {
+    font-size: 12.5px;
+    line-height: 1.6;
   }
 
   .wardrobe-duet {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    gap: 14px;
+    gap: 16px;
     padding-bottom: 6px;
     scrollbar-width: none;
     max-width: 100%;
@@ -1938,7 +1975,7 @@ h1, h2, h3, .serif {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    gap: 14px;
+    gap: 16px;
     padding-bottom: 6px;
     scrollbar-width: none;
     max-width: 100%;
@@ -1954,32 +1991,65 @@ h1, h2, h3, .serif {
   }
 
   .theatre-section {
-    padding-block: 64px;
+    padding-block: 72px;
   }
 
   .theatre-quote {
-    font-size: clamp(1.75rem, 7.2vw, 2.3rem);
-    line-height: 1.16;
-    margin-bottom: 36px;
+    font-size: clamp(1.65rem, 6.8vw, 2.15rem);
+    line-height: 1.18;
+    margin-bottom: 28px;
+  }
+
+  .macro-triptych {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+
+  .macro-triptych::-webkit-scrollbar {
+    display: none;
+  }
+
+  .macro-box {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+
+  .macro-title {
+    font-size: 1.32rem;
+  }
+
+  .macro-copy {
+    font-size: 13px;
+    line-height: 1.6;
   }
 
   .spread-header {
     flex-direction: column;
     align-items: flex-start;
-    margin-bottom: 28px;
-    gap: 14px;
+    margin-bottom: 30px;
+    gap: 12px;
   }
 
   .dark-banner {
-    padding-block: 38px 42px;
+    padding-block: 34px 38px;
   }
 
   .dark-banner.is-compact {
-    padding-block: 28px 32px;
+    padding-block: 22px 26px;
+  }
+
+  .dark-banner.is-compact .lede {
+    margin-top: 8px;
+    font-size: 13px;
   }
 
   .filter-bar {
-    padding-block: 14px;
+    padding-block: 12px 14px;
     margin-bottom: 28px;
     gap: 10px;
   }
@@ -2005,12 +2075,12 @@ h1, h2, h3, .serif {
 
   .collection-catalog.is-layout-5,
   .collection-catalog.is-layout-3 {
-    gap: 32px 14px;
+    gap: 36px 16px;
   }
 
   .collection-catalog.is-layout-many {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 14px;
+    gap: 36px 16px;
   }
 
   .catalog-controls-right {
@@ -2019,7 +2089,7 @@ h1, h2, h3, .serif {
   }
 
   .catalog-search {
-    width: 165px;
+    width: 100%;
   }
 
   .color-facet-row {
@@ -2048,8 +2118,8 @@ h1, h2, h3, .serif {
 
   .collection-catalog.is-layout-many .piece-title,
   .catalog-card:not(.is-lead) .piece-title {
-    font-size: 1.14rem;
-    line-height: 1.2;
+    font-size: 1.12rem;
+    line-height: 1.24;
   }
 
   .collection-catalog.is-layout-many .piece-code,
@@ -2060,16 +2130,30 @@ h1, h2, h3, .serif {
   .collection-catalog.is-layout-many .piece-craft,
   .catalog-card:not(.is-lead) .piece-craft {
     font-size: 11.5px;
-    line-height: 1.45;
+    line-height: 1.48;
   }
 
   .color-chapter {
-    padding-block: 56px;
+    padding-block: 64px;
   }
 
   .duo-visuals {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+
+  .duo-visuals::-webkit-scrollbar {
+    display: none;
+  }
+
+  .duo-visuals .v-frame {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
   }
 
   .steps-grid {
@@ -2077,16 +2161,29 @@ h1, h2, h3, .serif {
     gap: 28px;
   }
 
+  .product-breadcrumb {
+    padding-top: 16px;
+    font-size: 11px;
+  }
+
   .product-layout {
-    padding-block: 20px 56px;
-    gap: 32px;
+    padding-block: 16px 64px;
+    gap: 36px;
+  }
+
+  .product-title {
+    font-size: clamp(1.85rem, 7.4vw, 2.3rem);
+  }
+
+  .product-summary {
+    margin: 18px 0 24px;
   }
 
   .product-stream {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    gap: 12px;
+    gap: 14px;
     padding-bottom: 8px;
     scrollbar-width: none;
   }
@@ -2101,7 +2198,7 @@ h1, h2, h3, .serif {
   }
 
   .figure-zoom-hint {
-    opacity: 0.9;
+    opacity: 0.88;
   }
 
   .lightbox-stage {
@@ -2111,7 +2208,7 @@ h1, h2, h3, .serif {
   .mobile-gallery-counter {
     display: flex;
     justify-content: space-between;
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--muted-light);
     margin-bottom: 10px;
   }
@@ -2123,6 +2220,7 @@ h1, h2, h3, .serif {
   .boundary-row {
     grid-template-columns: 1fr;
     gap: 4px;
+    padding-block: 16px;
   }
 
   .form-actions .btn-dark,
@@ -2132,7 +2230,7 @@ h1, h2, h3, .serif {
 
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 36px;
   }
 }
 
